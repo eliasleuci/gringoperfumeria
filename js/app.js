@@ -220,6 +220,7 @@ function renderFilters(){
   const prices=PRODUCTS.map(p=>p.price).filter(v=>v>0);
   const group=(title,key,items)=>items.length?`<div class="fgroup"><button class="fgroup-head" type="button" aria-expanded="true">${title}${ICON.chev}</button><div class="fgroup-body">${items.map(it=>`<label class="check"><input type="checkbox" data-key="${key}" value="${esc(it.value)}"><span class="box"></span><span class="lbl">${esc(it.label)}</span><span class="cnt">${it.count}</span></label>`).join('')}</div></div>`:'';
   $('#filtersBody').innerHTML =
+    `<div class="clear-top" id="clearTop" hidden><span id="clearTopTxt"></span><button type="button" id="clearAll2">Borrar filtros</button></div>` +
     group('Marcas','brands',Object.keys(brands).sort((a,b)=>a.localeCompare(b,'es')).map(b=>({value:b,label:b,count:brands[b]}))) +
     group('Género','genders',['Femenino','Masculino','Unisex'].filter(g=>genders[g]).map(g=>({value:g,label:g,count:genders[g]}))) +
     (HAS_FAMILIES ? group('Familia olfativa','families',Object.keys(FAMILIES).filter(f=>fams[f]).map(f=>({value:f,label:f,count:fams[f]}))) : '') +
@@ -234,6 +235,8 @@ function syncFilterUI(){
   $$('#filtersBody input[type=checkbox]').forEach(i=>{ i.checked = state[i.dataset.key].has(i.value); });
   const fmt=v=>v==null?'':money(v);
   $('#pMin').value=fmt(state.min); $('#pMax').value=fmt(state.max);
+  const nf=state.brands.size+state.genders.size+state.families.size+state.sizes.size+(state.min!=null||state.max!=null?1:0)+(state.q?1:0)+(state.onlyFav?1:0)+(state.onlyNew?1:0)+(state.onlySale?1:0);
+  $('#clearTop').hidden=!nf; $('#clearTopTxt').textContent=nf===1?'1 filtro activo':`${nf} filtros activos`;
   $('#sort').value=state.sort;
   if(document.activeElement!==$('#q')) $('#q').value=state.q;
   $('#favBtn').setAttribute('aria-pressed',String(state.onlyFav));
@@ -257,8 +260,12 @@ function renderChips(){
   if(state.onlyNew) add('Novedades',()=>{state.onlyNew=false;});
   if(state.onlySale) add('Ofertas',()=>{state.onlySale=false;});
   const box=$('#chips');
-  box.innerHTML=chips.map((c,i)=>`<button class="chip" type="button" data-chip="${i}" aria-label="Quitar filtro ${esc(c.label)}">${esc(c.label)}${ICON.x}</button>`).join('');
-  box.onclick=e=>{ const b=e.target.closest('[data-chip]'); if(!b) return; chips[+b.dataset.chip].fn(); update(); };
+  box.innerHTML=chips.map((c,i)=>`<button class="chip" type="button" data-chip="${i}" aria-label="Quitar filtro ${esc(c.label)}">${esc(c.label)}${ICON.x}</button>`).join('')
+    + (chips.length>1?'<button class="chip chip-clear" type="button" data-chip-clear>Borrar todo</button>':'');
+  box.onclick=e=>{
+    if(e.target.closest('[data-chip-clear]')){ resetFilters(); update(); mostrarResultados(); return; }
+    const b=e.target.closest('[data-chip]'); if(!b) return; chips[+b.dataset.chip].fn(); update(); mostrarResultados();
+  };
 }
 
 /* ---------- Grilla ---------- */
@@ -293,6 +300,12 @@ function renderGrid(){
   if(window.Gringo3D) window.Gringo3D.refresh();
 }
 function update(){ renderChips(); renderGrid(); syncFilterUI(); }
+/* Después de filtrar: si el principio del catálogo quedó fuera de la vista (con pocos resultados la
+   página se acorta y el navegador queda mirando el pie), se sube a los resultados. */
+function mostrarResultados(){
+  const h=$('#siteHeader').offsetHeight, r=$('#catalogo').getBoundingClientRect();
+  if(r.top < h-1 || r.top > h+120) $('#catalogo').scrollIntoView({behavior:'auto',block:'start'});
+}
 
 function scrollToCatalog(){ $('#catalogo').scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'start'}); }
 function preset(f={}){
@@ -474,6 +487,8 @@ $('#bagContent').addEventListener('click',e=>{
 
 let bagReturn=null;
 function openBag(){
+  // si hay una ficha u otra ventana abierta se cierra: la bolsa se ve sola
+  $$('.modal').filter(m=>!m.hidden).forEach(m=>closeModal(m.id));
   bagReturn=document.activeElement;
   $('#bag').classList.add('open'); $('#scrim').classList.add('on'); document.body.classList.add('lock');
   setTimeout(()=>$('#bagClose').focus(),50);
@@ -662,6 +677,7 @@ $('#filtersBody').addEventListener('change',e=>{
   const i=e.target; if(i.type!=='checkbox') return;
   i.checked?state[i.dataset.key].add(i.value):state[i.dataset.key].delete(i.value);
   state.onlyNew=state.onlySale=false; update();
+  if(!$('#filters').classList.contains('open')) mostrarResultados();   // en el celular se sube al cerrar el panel
 });
 $('#filtersBody').addEventListener('click',e=>{
   const h=e.target.closest('.fgroup-head'); if(h){ h.setAttribute('aria-expanded',String(h.getAttribute('aria-expanded')!=='true')); return; }
@@ -669,15 +685,16 @@ $('#filtersBody').addEventListener('click',e=>{
     const parse=v=>{const n=parseInt(String(v).replace(/\D/g,''),10); return isNaN(n)?null:n;};
     let mn=parse($('#pMin').value), mx=parse($('#pMax').value);
     if(mn!=null&&mx!=null&&mn>mx){ [mn,mx]=[mx,mn]; }
-    state.min=mn; state.max=mx; update(); return;
+    state.min=mn; state.max=mx; update(); if(!$('#filters').classList.contains('open')) mostrarResultados(); return;
   }
-  if(e.target.closest('#clearAll')){ resetFilters(); update(); }
+  if(e.target.closest('#clearAll,#clearAll2')){ resetFilters(); update(); mostrarResultados(); }
 });
 $('#filtersBody').addEventListener('keydown',e=>{ if(e.key==='Enter' && e.target.matches('#pMin,#pMax')){ e.preventDefault(); $('#priceApply').click(); } });
 $('#sort').onchange=e=>{ state.sort=e.target.value; renderGrid(); };
-$('#emptyClear').onclick=()=>{ resetFilters(); update(); };
+$('#emptyClear').onclick=()=>{ resetFilters(); update(); mostrarResultados(); };
 $('#filterToggle').onclick=openFilters;
-$$('[data-close-filters]').forEach(b=>b.onclick=closeFilters);
+// celular: al cerrar el panel de filtros se muestran los resultados desde arriba
+$$('[data-close-filters]').forEach(b=>b.onclick=()=>{ closeFilters(); mostrarResultados(); });
 
 let qTimer;
 $('#q').addEventListener('input',e=>{ clearTimeout(qTimer); qTimer=setTimeout(()=>{ state.q=e.target.value.trim(); renderChips(); renderGrid(); syncFilterUI(); },160); });
