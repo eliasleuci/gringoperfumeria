@@ -499,3 +499,15 @@ input,select,textarea{font:inherit;color:inherit}
   .brands-strip{-webkit-mask-image:none;mask-image:none}
 }
 .stage-fallback button:focus-visible img,.stage-fallback button:focus-visible svg{outline:2px solid var(--saffron-l);outline-offset:4px;border-radius:6px}
+
+/* Ocultar badge y popover inyectado por Netlify */
+#nl-badge-frame,
+#nl-hud-frame,
+iframe[id^="nl-"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}

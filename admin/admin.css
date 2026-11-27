@@ -312,3 +312,15 @@ code{font-size:.9em;background:var(--well);padding:1px 6px;border-radius:5px}
 .vista-op input:checked+span{border-color:var(--ink);background:#FAF8F5;box-shadow:inset 0 0 0 1px var(--ink)}
 .vista-op input:focus-visible+span{outline:2px solid var(--saffron);outline-offset:2px}
 @media (max-width:560px){.vista-opciones{grid-template-columns:1fr}}
+
+/* Ocultar badge y popover inyectado por Netlify */
+#nl-badge-frame,
+#nl-hud-frame,
+iframe[id^="nl-"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
