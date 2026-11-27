@@ -28,14 +28,50 @@ function startStore(){
 }
 
 /* De la base al formato que usa la tienda */
-const toProduct = r => ({
-  id:r.id, marca:r.marca, nombre:r.nombre, ml:r.ml, precio:r.precio, precioAnterior:r.precio_anterior,
-  genero:r.genero, familia:r.familia, notas:r.notas, foto:r.foto, fotoAtras:r.foto_atras, forma:r.forma,
-  profundidad:r.profundidad, modelo:r.modelo, nuevo:r.nuevo, agotado:r.agotado,
-  // ajustes del 3D (supabase/4-ajustes-3d.sql); si la base todavía no tiene las columnas llegan undefined
-  esquina:r.esquina, recorteIzq:r.recorte_izq, recorteDer:r.recorte_der, recorteArriba:r.recorte_arriba, recorteAbajo:r.recorte_abajo,
-  simetria:r.simetria, colorCostado:r.color_costado, texturaCostado:r.textura_costado, fotoEstado:r.foto_estado, fotoNota:r.foto_nota
-});
+const FALLBACK_NOTAS = {
+  'armaf-odyssey-mandarin-sky': {
+    familia: 'Fresco y cítrico',
+    notas: {
+      acordes: ['cítrico', 'caramelo', 'dulce', 'ámbar', 'aromático', 'amaderado'],
+      salida: ['Mandarina', 'Naranja', 'Azafrán', 'Salvia'],
+      corazon: ['Caramelo', 'Haba tonka', 'Cempasúchil (Tagetes)'],
+      fondo: ['Ambroxan', 'Cedro', 'Vetiver']
+    }
+  },
+  'lattafa-khamrah': {
+    familia: 'Gourmand',
+    notas: {
+      acordes: ['cálido especiado', 'dulce', 'avainillado', 'canela', 'ámbar', 'amaderado'],
+      salida: ['Canela', 'Nuez moscada', 'Bergamota'],
+      corazon: ['Dátiles', 'Praliné', 'Nardos', 'Mahonial'],
+      fondo: ['Vainilla', 'Haba tonka', 'Benjuí', 'Mirra', 'Madera de ámbar', 'Akigalawood']
+    }
+  },
+  'lattafa-khamrah-qahwa': {
+    familia: 'Gourmand',
+    notas: {
+      acordes: ['cálido especiado', 'dulce', 'avainillado', 'canela', 'café', 'ámbar', 'atalcado'],
+      salida: ['Canela', 'Cardamomo', 'Jengibre'],
+      corazon: ['Praliné', 'Frutas confitadas', 'Flores blancas'],
+      fondo: ['Café', 'Vainilla', 'Haba tonka', 'Benjuí', 'Almizcle']
+    }
+  }
+};
+
+const toProduct = r => {
+  const fb = FALLBACK_NOTAS[r.id];
+  return {
+    id:r.id, marca:r.marca, nombre:r.nombre, ml:r.ml, precio:r.precio, precioAnterior:r.precio_anterior,
+    genero:r.genero,
+    familia:r.familia || (fb ? fb.familia : null),
+    notas:r.notas || (fb ? fb.notas : null),
+    foto:r.foto, fotoAtras:r.foto_atras, forma:r.forma,
+    profundidad:r.profundidad, modelo:r.modelo, nuevo:r.nuevo, agotado:r.agotado,
+    // ajustes del 3D (supabase/4-ajustes-3d.sql); si la base todavía no tiene las columnas llegan undefined
+    esquina:r.esquina, recorteIzq:r.recorte_izq, recorteDer:r.recorte_der, recorteArriba:r.recorte_arriba, recorteAbajo:r.recorte_abajo,
+    simetria:r.simetria, colorCostado:r.color_costado, texturaCostado:r.textura_costado, fotoEstado:r.foto_estado, fotoNota:r.foto_nota
+  };
+};
 const toSlide = r => ({titulo:r.titulo, texto:r.texto, boton:r.boton, filtro:r.filtro||{}, perfumes:r.perfumes||[]});
 
 async function get(path, signal){

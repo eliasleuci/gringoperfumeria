@@ -32,7 +32,14 @@ window.CATALOGO = [
   {id:'moschino-toy-boy', marca:'Moschino', nombre:'Toy Boy EDP', ml:100, precio:0, genero:'Masculino', foto:'fotos/moschino-toy-boy.webp'},
 
   // --- Armaf ---
-  {id:'armaf-odyssey-mandarin-sky', marca:'Armaf', nombre:'Odyssey Mandarin Sky', ml:100, precio:0, genero:'Masculino', foto:'fotos/armaf-odyssey-mandarin-sky.webp', forma:'redondo'},
+  {id:'armaf-odyssey-mandarin-sky', marca:'Armaf', nombre:'Odyssey Mandarin Sky', ml:100, precio:0, genero:'Masculino', foto:'fotos/armaf-odyssey-mandarin-sky.webp', forma:'redondo',
+   familia:'Fresco y cítrico',
+   notas:{
+     acordes:['cítrico', 'caramelo', 'dulce', 'ámbar', 'aromático', 'amaderado'],
+     salida:['Mandarina', 'Naranja', 'Azafrán', 'Salvia'],
+     corazon:['Caramelo', 'Haba tonka', 'Cempasúchil (Tagetes)'],
+     fondo:['Ambroxan', 'Cedro', 'Vetiver']
+   }},
   {id:'armaf-odyssey-mandarin-sky-elixir', marca:'Armaf', nombre:'Odyssey Mandarin Sky Elixir', ml:100, precio:0, genero:'Masculino', foto:'fotos/armaf-odyssey-mandarin-sky-elixir.webp', forma:'redondo'},
   {id:'armaf-odyssey-homme-white', marca:'Armaf', nombre:'Odyssey Homme White Edition', ml:100, precio:0, genero:'Masculino', foto:'fotos/armaf-odyssey-homme-white.webp', forma:'redondo'},
   {id:'armaf-odyssey-aqua', marca:'Armaf', nombre:'Odyssey Aqua', ml:100, precio:0, genero:null, foto:'fotos/armaf-odyssey-aqua.webp', forma:'redondo'},
@@ -66,8 +73,22 @@ window.CATALOGO = [
   {id:'lattafa-fakhar-men', marca:'Lattafa', nombre:'Fakhar Men', ml:100, precio:0, genero:'Masculino', foto:'fotos/lattafa-fakhar-men.webp', forma:'plano'},
   {id:'lattafa-asad-elixir', marca:'Lattafa', nombre:'Asad Elixir', ml:100, precio:0, genero:'Masculino', foto:'fotos/lattafa-asad-elixir.webp', forma:'redondo'},
   {id:'lattafa-asad-bourbon', marca:'Lattafa', nombre:'Asad Bourbon', ml:100, precio:0, genero:'Masculino', foto:'fotos/lattafa-asad-bourbon.webp', forma:'redondo'},
-  {id:'lattafa-khamrah', marca:'Lattafa', nombre:'Khamrah', ml:100, precio:0, genero:'Unisex', foto:'fotos/lattafa-khamrah.webp'},
-  {id:'lattafa-khamrah-qahwa', marca:'Lattafa', nombre:'Khamrah Qahwa', ml:100, precio:0, genero:'Unisex', foto:'fotos/lattafa-khamrah-qahwa.webp'},
+  {id:'lattafa-khamrah', marca:'Lattafa', nombre:'Khamrah', ml:100, precio:0, genero:'Unisex', foto:'fotos/lattafa-khamrah.webp',
+   familia:'Gourmand',
+   notas:{
+     acordes:['cálido especiado', 'dulce', 'avainillado', 'canela', 'ámbar', 'amaderado'],
+     salida:['Canela', 'Nuez moscada', 'Bergamota'],
+     corazon:['Dátiles', 'Praliné', 'Nardos', 'Mahonial'],
+     fondo:['Vainilla', 'Haba tonka', 'Benjuí', 'Mirra', 'Madera de ámbar', 'Akigalawood']
+   }},
+  {id:'lattafa-khamrah-qahwa', marca:'Lattafa', nombre:'Khamrah Qahwa', ml:100, precio:0, genero:'Unisex', foto:'fotos/lattafa-khamrah-qahwa.webp',
+   familia:'Gourmand',
+   notas:{
+     acordes:['cálido especiado', 'dulce', 'avainillado', 'canela', 'café', 'ámbar', 'atalcado'],
+     salida:['Canela', 'Cardamomo', 'Jengibre'],
+     corazon:['Praliné', 'Frutas confitadas', 'Flores blancas'],
+     fondo:['Café', 'Vainilla', 'Haba tonka', 'Benjuí', 'Almizcle']
+   }},
   {id:'lattafa-his-confession', marca:'Lattafa', nombre:'His Confession', ml:100, precio:0, genero:'Masculino', foto:'fotos/lattafa-his-confession.webp'},
   {id:'lattafa-qaed-al-fursan-negro', marca:'Lattafa', nombre:'Qaed Al Fursan Negro', ml:90, precio:0, genero:null, foto:'fotos/lattafa-qaed-al-fursan-negro.webp'},
   {id:'lattafa-opulent-dubai', marca:'Lattafa', nombre:'Opulent Dubai', ml:100, precio:0, genero:null, foto:'fotos/lattafa-opulent-dubai.webp', forma:'redondo'},

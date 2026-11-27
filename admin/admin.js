@@ -602,6 +602,7 @@ function openEditor(id){
 
       <div class="group"><h3>Descripción</h3>
         <label class="field">Familia olfativa<select class="select" name="familia"><option value="">Sin definir</option>${FAMILIAS.map(f=>`<option${p.familia===f?' selected':''}>${f}</option>`).join('')}</select></label>
+        <label class="field">Acordes principales (estilo Fragrantica)<input class="input" name="acordes" value="${esc((notas.acordes||[]).join(', '))}" placeholder="Ej: cálido especiado, dulce, avainillado, canela, ámbar"></label>
         <div class="grid3">
           <label class="field">Notas de salida<input class="input" name="salida" value="${esc((notas.salida||[]).join(', '))}" placeholder="Ej: bergamota, pimienta"></label>
           <label class="field">Notas de corazón<input class="input" name="corazon" value="${esc((notas.corazon||[]).join(', '))}" placeholder="Ej: rosa, canela"></label>
@@ -672,12 +673,17 @@ function openEditor(id){
     const precio=parseNum(f.precio.value), precioAnt=parseNum(f.precio_anterior.value);
     if(precioAnt && precioAnt<=precio){ f.precio_anterior.setAttribute('aria-invalid','true'); return msg('El precio anterior tiene que ser mayor al precio actual (si no, dejalo vacío).'); }
     const list=s=>s.split(',').map(x=>x.trim()).filter(Boolean);
-    const n={salida:list(f.salida.value), corazon:list(f.corazon.value), fondo:list(f.fondo.value)};
+    const n={
+      acordes:list(f.acordes?f.acordes.value:''),
+      salida:list(f.salida.value),
+      corazon:list(f.corazon.value),
+      fondo:list(f.fondo.value)
+    };
     const ml=parseNum(f.ml.value);
     const row={
       marca, nombre, ml:ml||null, precio, precio_anterior:precioAnt,
       genero:f.genero.value||null, familia:f.familia.value||null,
-      notas:(n.salida.length||n.corazon.length||n.fondo.length)?n:null,
+      notas:(n.salida.length||n.corazon.length||n.fondo.length||n.acordes.length)?n:null,
       foto:p.foto||'', foto_atras:p.foto_atras||'', modelo:p.modelo||'',
       forma:f.forma.value, profundidad:f.profAuto.checked?null:+f.profundidad.value,
       agotado:!f.stock.checked, visible:f.visible.checked, nuevo:f.nuevo.checked,

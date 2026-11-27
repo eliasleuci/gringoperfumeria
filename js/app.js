@@ -56,6 +56,7 @@ const PRODUCTS = (window.CATALOGO||[]).map(r=>({
   price:Number(r.precio)||0, old:Number(r.precioAnterior)||0,
   gender:r.genero||null, family:r.familia||null,
   notes:r.notas ? [r.notas.salida||[], r.notas.corazon||[], r.notas.fondo||[]] : null,
+  accords:(r.notas && r.notas.acordes) ? r.notas.acordes : (r.acordes || null),
   foto:r.foto||'', fotoAtras:r.fotoAtras||'', forma:r.forma||'cuadrado', profundidad:r.profundidad||null, modelo:r.modelo||'',
   // ajustes del 3D desde la foto (ver AGENTS.md); vacíos = valores por defecto
   esquina:num(r.esquina), recorteIzq:num(r.recorteIzq)||0, recorteDer:num(r.recorteDer)||0,
@@ -77,6 +78,58 @@ const FAMILIES = {
   'Fresco y cítrico':{short:'Luminosos y versátiles: cítricos y frutas.', long:'Luminoso y versátil, para usar todos los días. Funciona muy bien con calor y en la oficina.'},
   'Floral':          {short:'Románticos: rosa, jazmín, peonía.', long:'Romántico y luminoso, con un corazón de flores. Para el día o una cena tranquila.'},
   'Almizclado':      {short:'Limpios y suaves, efecto piel.', long:'Limpio y suave, con efecto de piel recién bañada. Un perfume cercano que no invade.'}
+};
+
+const ACCORD_COLORS = {
+  'dulce':            {bg:'#D3202F', text:'#fff'},
+  'avainillado':      {bg:'#EADBB6', text:'#2A1F18'},
+  'caramelo':         {bg:'#C46D28', text:'#fff'},
+  'miel':             {bg:'#DE9922', text:'#2A1F18'},
+  'chocolate':        {bg:'#4A2A18', text:'#fff'},
+  'café':             {bg:'#3D2817', text:'#fff'},
+  'cafe':             {bg:'#3D2817', text:'#fff'},
+  'lactónico':        {bg:'#F2EDE2', text:'#2A1F18'},
+  'lactonico':        {bg:'#F2EDE2', text:'#2A1F18'},
+  'cálido especiado': {bg:'#D24316', text:'#fff'},
+  'calido especiado': {bg:'#D24316', text:'#fff'},
+  'fresco especiado': {bg:'#48A7B8', text:'#fff'},
+  'canela':           {bg:'#9E4E24', text:'#fff'},
+  'ámbar':            {bg:'#9E5520', text:'#fff'},
+  'ambar':            {bg:'#9E5520', text:'#fff'},
+  'balsámico':        {bg:'#783526', text:'#fff'},
+  'balsamico':        {bg:'#783526', text:'#fff'},
+  'cítrico':          {bg:'#E8B617', text:'#2A1F18'},
+  'citrico':          {bg:'#E8B617', text:'#2A1F18'},
+  'afrutados':        {bg:'#D6436E', text:'#fff'},
+  'frutal':           {bg:'#D6436E', text:'#fff'},
+  'amaderado':        {bg:'#6B4423', text:'#fff'},
+  'oud':              {bg:'#422517', text:'#fff'},
+  'ahumado':          {bg:'#545454', text:'#fff'},
+  'cuero':            {bg:'#5A3422', text:'#fff'},
+  'tabaco':           {bg:'#6E432A', text:'#fff'},
+  'terroso':          {bg:'#5E5043', text:'#fff'},
+  'pachulí':          {bg:'#694630', text:'#fff'},
+  'pachuli':          {bg:'#694630', text:'#fff'},
+  'musgo':            {bg:'#536838', text:'#fff'},
+  'aromático':        {bg:'#5A8A52', text:'#fff'},
+  'aromatico':        {bg:'#5A8A52', text:'#fff'},
+  'verde':            {bg:'#4B9143', text:'#fff'},
+  'marino':           {bg:'#2980B9', text:'#fff'},
+  'acuático':         {bg:'#3498DB', text:'#fff'},
+  'acuatico':         {bg:'#3498DB', text:'#fff'},
+  'ozónico':          {bg:'#7FB3D5', text:'#2A1F18'},
+  'ozonico':          {bg:'#7FB3D5', text:'#2A1F18'},
+  'floral':           {bg:'#E28CA7', text:'#fff'},
+  'flores blancas':   {bg:'#EFE2E7', text:'#2A1F18'},
+  'rosas':            {bg:'#DE6B88', text:'#fff'},
+  'amarillo floral':  {bg:'#E4C848', text:'#2A1F18'},
+  'atalcado':         {bg:'#8A827B', text:'#fff'},
+  'almizclado':       {bg:'#A69E96', text:'#fff'},
+  'animálico':        {bg:'#6B3828', text:'#fff'},
+  'animalico':        {bg:'#6B3828', text:'#fff'},
+  'metálico':         {bg:'#8D99AE', text:'#fff'},
+  'metalico':         {bg:'#8D99AE', text:'#fff'},
+  'lavanda':          {bg:'#967BB6', text:'#fff'}
 };
 const HAS_FAMILIES = PRODUCTS.filter(p=>p.family).length >= 6;
 const HAS_NEW = PRODUCTS.some(p=>p.isNew), HAS_SALE = PRODUCTS.some(p=>p.old>p.price && p.price>0);
@@ -133,7 +186,7 @@ let heroIndex = 0;
 /* ---------- Filtros ---------- */
 function matches(p){
   if(state.q){
-    const hay = norm([p.brand,p.name,p.family,p.gender,p.ml?p.ml+'ml':'',...(p.notes||[]).flat()].join(' '));
+    const hay = norm([p.brand,p.name,p.family,p.gender,p.ml?p.ml+'ml':'',...(p.notes||[]).flat(),...(p.accords||[])].join(' '));
     if(!norm(state.q).split(/\s+/).filter(Boolean).every(w=>hay.includes(w))) return false;
   }
   if(state.brands.size && !state.brands.has(p.brand)) return false;
@@ -474,11 +527,29 @@ function openProduct(id){
   currentProduct=id;
   const fav=favs.has(id);
   const metaBits=[p.ml?`${p.ml} ml`:null, p.gender?p.gender.toLowerCase():null, p.family?`familia ${p.family.toLowerCase()}`:null].filter(Boolean);
-  const notes = p.notes && p.notes.some(n=>n.length) ? `<dl class="pyramid">
-      ${p.notes[0].length?`<div><dt>Salida</dt><dd>${noteList(p.notes[0])}</dd></div>`:''}
-      ${p.notes[1].length?`<div><dt>Corazón</dt><dd>${noteList(p.notes[1])}</dd></div>`:''}
-      ${p.notes[2].length?`<div><dt>Fondo</dt><dd>${noteList(p.notes[2])}</dd></div>`:''}
-    </dl>` : '';
+  const accordsHTML = p.accords && p.accords.length ? `
+    <div class="pm-section pm-accords">
+      <h3 class="pm-section-title">Acordes principales</h3>
+      <div class="accords-bars">
+        ${p.accords.map((acc, idx, arr) => {
+          const key = acc.toLowerCase().trim();
+          const col = ACCORD_COLORS[key] || { bg: '#8E735B', text: '#fff' };
+          const pct = Math.max(38, Math.round(100 - (idx * (62 / Math.max(arr.length - 1, 1)))));
+          return `<div class="accord-bar" style="width:${pct}%;background:${col.bg};color:${col.text}"><span>${esc(acc)}</span></div>`;
+        }).join('')}
+      </div>
+    </div>` : '';
+
+  const notesHTML = p.notes && p.notes.some(n=>n.length) ? `
+    <div class="pm-section pm-notes">
+      <h3 class="pm-section-title">Notas olfativas</h3>
+      <dl class="pyramid">
+        ${p.notes[0].length?`<div><dt>Salida</dt><dd>${noteList(p.notes[0])}</dd></div>`:''}
+        ${p.notes[1].length?`<div><dt>Corazón</dt><dd>${noteList(p.notes[1])}</dd></div>`:''}
+        ${p.notes[2].length?`<div><dt>Fondo</dt><dd>${noteList(p.notes[2])}</dd></div>`:''}
+      </dl>
+    </div>` : '';
+
   $('#pmInfo').innerHTML=`
     <p class="brand">${esc(p.brand)}</p>
     <h2 class="pm-title" id="pmTitle">${esc(p.name)}</h2>
@@ -486,7 +557,8 @@ function openProduct(id){
     <div class="pm-price">${priceHTML(p)}</div>
     ${p.price>0?`<p class="tax">Precio sin impuestos nacionales: ${money(p.price/IVA)}</p>`:''}
     ${p.family&&FAMILIES[p.family]?`<p class="pm-desc">${FAMILIES[p.family].long}</p>`:''}
-    ${notes}
+    ${accordsHTML}
+    ${notesHTML}
     <div class="pm-buy">
       <div class="stepper"><button type="button" id="pmDec" aria-label="Restar uno">−</button><span id="pmQty" aria-live="polite">1</span><button type="button" id="pmInc" aria-label="Sumar uno">+</button></div>
       <button class="add" type="button" id="pmAdd"${p.soldOut?' disabled':''}>${p.soldOut?'Sin stock':'Agregar a la bolsa'}</button>
