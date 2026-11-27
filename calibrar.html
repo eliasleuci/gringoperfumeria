@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Calibrador 3D | Gringo Perfumería</title>
+<meta name="theme-color" content="#1C1511">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%231C1511%22/%3E%3Ctext x=%2232%22 y=%2245%22 font-family=%22Georgia,serif%22 font-size=%2238%22 text-anchor=%22middle%22 fill=%22%23D9B77A%22%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/calibrar.css">
+<!-- Three.js desde CDN (misma versión que la tienda) -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<!--
+  Calibrador del 3D (uso interno). Muestra cada perfume en 6 vistas fijas y en un visor que se gira,
+  con la foto original y la silueta detectada, y permite ajustar los parámetros del 3D en vivo.
+  Usa las mismas funciones que la tienda (js/silueta.js y los exports de js/botellas3d.js).
+  Acceso: con Supabase, solo administradores (misma sesión que /admin); sin Supabase, solo en localhost.
+-->
+<div class="gate" id="gate">
+  <div class="gate-card">
+    <span class="logo"><b>Gringo<i>.</i></b><small>Calibrador 3D</small></span>
+    <p id="gateMsg">Cargando…</p>
+    <a class="btn btn-primary" id="gateBtn" href="admin/" hidden>Ingresar al panel</a>
+  </div>
+</div>
+
+<div class="app" id="app" hidden>
+  <header class="top">
+    <a class="logo" href="admin/#productos" title="Volver al panel"><b>Gringo<i>.</i></b><small>Calibrador 3D</small></a>
+    <div class="pick">
+      <button class="btn btn-icon" type="button" id="prev" aria-label="Perfume anterior">‹</button>
+      <select class="select" id="prod" aria-label="Perfume"></select>
+      <button class="btn btn-icon" type="button" id="next" aria-label="Perfume siguiente">›</button>
+    </div>
+    <div class="chips" id="filtros" role="group" aria-label="Filtrar por estado de la foto"></div>
+    <span class="modo" id="modo"></span>
+  </header>
+
+  <main class="main">
+    <section class="col-3d">
+      <div class="vistas" id="vistas"></div>
+      <div class="visor-wrap">
+        <canvas id="visor" aria-label="Frasco 3D. Arrastrá para girarlo; arrastrá en vertical para inclinarlo."></canvas>
+        <span class="visor-hint">Arrastrá para girar · doble clic: vuelve al frente</span>
+        <span class="cargando" id="cargando" hidden>Procesando la foto…</span>
+      </div>
+    </section>
+
+    <section class="col-ajustes">
+      <div class="card foto-card">
+        <div class="card-head"><h2 id="titulo">—</h2><span class="sem" id="sem"></span></div>
+        <div class="foto-wrap"><canvas id="foto" aria-label="Foto con la silueta detectada"></canvas></div>
+        <ul class="leyenda">
+          <li><i class="l-sil"></i>Silueta que usa el 3D</li>
+          <li><i class="l-orig"></i>Silueta detectada sin ajustes</li>
+          <li><i class="l-corte"></i>Parte que sale del volumen</li>
+          <li><i class="l-franja"></i>Franja que usan los costados</li>
+        </ul>
+        <ul class="motivos" id="motivos"></ul>
+      </div>
+
+      <form class="card ajustes" id="ajustes" autocomplete="off">
+        <div class="campo">
+          <span class="lbl">Forma de costado</span>
+          <div class="seg" id="forma"></div>
+        </div>
+        <div class="campo" data-rango="profundidad" data-min="0.2" data-max="1" data-paso="0.05" data-auto="Automático según la forma">
+          <span class="lbl">Grosor</span>
+        </div>
+        <div class="campo" data-rango="esquina" data-min="0.6" data-max="1.5" data-paso="0.05" data-auto="Automático según la forma">
+          <span class="lbl">Ángulo de la esquina</span>
+          <span class="hint">Hasta dónde llega la foto del frente antes de pasar al costado.</span>
+        </div>
+        <div class="campo" data-rango="recorteIzq" data-min="0" data-max="0.4" data-paso="0.01" data-pct>
+          <span class="lbl">Recortar a la izquierda</span><span class="hint">Saca del volumen asas, cintas o medallones de ese lado.</span>
+        </div>
+        <div class="campo" data-rango="recorteDer" data-min="0" data-max="0.4" data-paso="0.01" data-pct>
+          <span class="lbl">Recortar a la derecha</span>
+        </div>
+        <div class="campo" data-rango="recorteArriba" data-min="0" data-max="0.15" data-paso="0.01" data-pct>
+          <span class="lbl">Enderezar la tapa</span><span class="hint">Si la tapa termina en punta por el bisel de la foto.</span>
+        </div>
+        <div class="campo" data-rango="recorteAbajo" data-min="0" data-max="0.15" data-paso="0.01" data-pct>
+          <span class="lbl">Enderezar la base</span>
+        </div>
+        <label class="campo">
+          <span class="lbl">Simetría</span>
+          <select class="select" name="simetria">
+            <option value="no">No (silueta tal cual)</option>
+            <option value="auto">Automática (la mitad más prolija)</option>
+            <option value="izquierda">Copiar la mitad izquierda</option>
+            <option value="derecha">Copiar la mitad derecha</option>
+          </select>
+        </label>
+        <div class="campo">
+          <span class="lbl">Costados</span>
+          <div class="seg">
+            <label><input type="radio" name="texturaCostado" value="foto"><span>Con la foto</span></label>
+            <label><input type="radio" name="texturaCostado" value="color"><span>Color liso</span></label>
+          </div>
+          <label class="check"><input type="checkbox" name="colorFijo">Forzar un color <input type="color" name="colorCostado" value="#888888" disabled></label>
+        </div>
+        <div class="grid2">
+          <label class="campo"><span class="lbl">Estado de la foto</span>
+            <select class="select" name="fotoEstado">
+              <option value="">Sin revisar</option><option value="ok">Bien</option><option value="ajustada">Ajustada</option><option value="reemplazar">Hay que reemplazarla</option>
+            </select></label>
+          <label class="campo"><span class="lbl">Nota</span><input class="input" name="fotoNota" maxlength="300" placeholder="Ej: la foto es de otra edición"></label>
+        </div>
+      </form>
+
+      <div class="acciones">
+        <button class="btn" type="button" id="sugerido" title="Carga lo que propone la auditoría">Sugerido</button>
+        <button class="btn" type="button" id="reset" title="Vuelve a los valores por defecto">Por defecto</button>
+        <button class="btn btn-primary" type="button" id="guardar">Guardar</button>
+        <button class="btn" type="button" id="pendiente">Siguiente pendiente ›</button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog class="dlg" id="dlg"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js"></script>
+<script type="module" src="js/calibrar.js"></script>
+</body>
+</html>

@@ -1,0 +1,2781 @@
+{
+  "generado": "2026-11-27T15:04:15.012Z",
+  "umbrales": {
+    "asimetria": 0.1,
+    "saliente": 0.15,
+    "punta": 0.6,
+    "huecos": 0.03,
+    "casiIgual": 4,
+    "saliente_largo": 0.04,
+    "formaCurva": 0.3
+  },
+  "altoMinimo": 800,
+  "unidades": {
+    "recorteIzq": "fracción del ancho total de la silueta que se descarta del volumen, medida desde el borde izquierdo",
+    "recorteDer": "ídem desde el borde derecho",
+    "recorteArriba": "fracción del alto del frasco, desde arriba, que toma el ancho de la primera fila sana",
+    "recorteAbajo": "ídem desde abajo",
+    "salientes": "desde/hasta: fracción del alto del frasco (0 = arriba)"
+  },
+  "resumen": {
+    "verde": 18,
+    "amarillo": 63,
+    "rojo": 5
+  },
+  "sinFoto": [
+    "bharara-king-edp-150"
+  ],
+  "archivoFaltante": [],
+  "fotosSinUsar": [],
+  "fotosSinId": [],
+  "fotos": [
+    {
+      "id": "xerjoff-erba-pura",
+      "nombre": "Xerjoff Erba Pura",
+      "archivo": "fotos/xerjoff-erba-pura.webp",
+      "formaActual": "redondo",
+      "motivos": [
+        "baja resolución: el frasco mide 455 px de alto (mínimo 800)",
+        "la tapa termina en punta (bisel de la foto)"
+      ],
+      "avisos": [],
+      "sha256": "c53475738956846c24cbd608bf9070fdc3bddab09ae7ab12ba514d6acdd78b08",
+      "resolucion": {
+        "foto": "224x473",
+        "altoFrasco": 455
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0.02,
+      "salientes": [],
+      "puntaArriba": true,
+      "puntaAbajo": false,
+      "formaSugerida": "redondo",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.37,
+      "sugerido": {
+        "forma": "redondo",
+        "recorteArriba": 0.03
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "moschino-toy-boy",
+      "nombre": "Moschino Toy Boy EDP 100 ml",
+      "archivo": "fotos/moschino-toy-boy.webp",
+      "formaActual": "cuadrado",
+      "motivos": [],
+      "avisos": [],
+      "sha256": "f0de57e3c1d26f021401cc74e6c2009bfc59d0dcede1c45e84e76e3a181a2b2d",
+      "resolucion": {
+        "foto": "666x1200",
+        "altoFrasco": 1154
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.16,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "verde"
+    },
+    {
+      "id": "armaf-odyssey-mandarin-sky",
+      "nombre": "Armaf Odyssey Mandarin Sky 100 ml",
+      "archivo": "fotos/armaf-odyssey-mandarin-sky.webp",
+      "formaActual": "redondo",
+      "motivos": [
+        "La foto muestra una edición limitada (\"Limited Edition\") en vez del Odyssey Mandarin Sky común.",
+        "baja resolución: el frasco mide 412 px de alto (mínimo 800)",
+        "transparencias dentro del frasco (6 % del contorno)",
+        "pieza que sobresale a la derecha (entre el 2 y el 27 % del alto, 52 % del ancho)",
+        "silueta asimétrica (14 %)"
+      ],
+      "avisos": [],
+      "sha256": "64b12cfe66ba59b8a522e1cbcd2a01513000b83bd2053aad8c794c67afeadf17",
+      "resolucion": {
+        "foto": "305x430",
+        "altoFrasco": 412
+      },
+      "transparencia": true,
+      "huecos": 0.06,
+      "asimetria": 0.14,
+      "salientes": [
+        {
+          "lado": "derecha",
+          "desde": 0.02,
+          "hasta": 0.27,
+          "exceso": 0.52
+        }
+      ],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "redondo",
+      "formaDudosa": false,
+      "formaMotivo": "por el nombre de la línea",
+      "arcoBase": 0.08,
+      "sugerido": {
+        "forma": "redondo",
+        "recorteDer": 0.11
+      },
+      "semaforo": "rojo"
+    },
+    {
+      "id": "armaf-odyssey-mandarin-sky-elixir",
+      "nombre": "Armaf Odyssey Mandarin Sky Elixir 100 ml",
+      "archivo": "fotos/armaf-odyssey-mandarin-sky-elixir.webp",
+      "formaActual": "redondo",
+      "motivos": [
+        "transparencias dentro del frasco (7 % del contorno)",
+        "pieza que sobresale a la derecha (entre el 0 y el 25 % del alto, 51 % del ancho)",
+        "silueta asimétrica (15 %)"
+      ],
+      "avisos": [],
+      "sha256": "006bc750291d1d29333a586026a5bc12f0089f316e9cc4aedacbcf670a41ee22",
+      "resolucion": {
+        "foto": "840x1200",
+        "altoFrasco": 1152
+      },
+      "transparencia": true,
+      "huecos": 0.07,
+      "asimetria": 0.15,
+      "salientes": [
+        {
+          "lado": "derecha",
+          "desde": 0,
+          "hasta": 0.25,
+          "exceso": 0.51
+        }
+      ],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "redondo",
+      "formaDudosa": false,
+      "formaMotivo": "por el nombre de la línea",
+      "arcoBase": 0.09,
+      "sugerido": {
+        "forma": "redondo",
+        "recorteDer": 0.1
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "armaf-odyssey-homme-white",
+      "nombre": "Armaf Odyssey Homme White Edition 100 ml",
+      "archivo": "fotos/armaf-odyssey-homme-white.webp",
+      "formaActual": "redondo",
+      "motivos": [
+        "baja resolución: el frasco mide 685 px de alto (mínimo 800)",
+        "transparencias dentro del frasco (5 % del contorno)",
+        "pieza que sobresale a la derecha (entre el 2 y el 31 % del alto, 57 % del ancho)",
+        "silueta asimétrica (17 %)",
+        "la tapa termina en punta (bisel de la foto)"
+      ],
+      "avisos": [],
+      "sha256": "3ce9508a924044131e74350f1c2998c4dcab85f6dbe398539d764c176b6a739c",
+      "resolucion": {
+        "foto": "502x714",
+        "altoFrasco": 685
+      },
+      "transparencia": true,
+      "huecos": 0.05,
+      "asimetria": 0.17,
+      "salientes": [
+        {
+          "lado": "derecha",
+          "desde": 0.02,
+          "hasta": 0.31,
+          "exceso": 0.57
+        }
+      ],
+      "puntaArriba": true,
+      "puntaAbajo": false,
+      "formaSugerida": "redondo",
+      "formaDudosa": false,
+      "formaMotivo": "por el nombre de la línea",
+      "arcoBase": 0.15,
+      "sugerido": {
+        "forma": "redondo",
+        "recorteDer": 0.14,
+        "recorteArriba": 0.04
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "armaf-odyssey-aqua",
+      "nombre": "Armaf Odyssey Aqua 100 ml",
+      "archivo": "fotos/armaf-odyssey-aqua.webp",
+      "formaActual": "redondo",
+      "motivos": [
+        "transparencias dentro del frasco (5 % del contorno)",
+        "pieza que sobresale a la derecha (entre el 0 y el 27 % del alto, 56 % del ancho)",
+        "silueta asimétrica (16 %)"
+      ],
+      "avisos": [],
+      "sha256": "816a0ea4c9193d97cbce38011f4f21e84a801fd736a354ccd1b53440c9a0916f",
+      "resolucion": {
+        "foto": "832x1200",
+        "altoFrasco": 1153
+      },
+      "transparencia": true,
+      "huecos": 0.05,
+      "asimetria": 0.16,
+      "salientes": [
+        {
+          "lado": "derecha",
+          "desde": 0,
+          "hasta": 0.27,
+          "exceso": 0.56
+        }
+      ],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "redondo",
+      "formaDudosa": false,
+      "formaMotivo": "por el nombre de la línea",
+      "arcoBase": 0.11,
+      "sugerido": {
+        "forma": "redondo",
+        "recorteDer": 0.15
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "armaf-odyssey-homme-black",
+      "nombre": "Armaf Odyssey Homme Black 100 ml",
+      "archivo": "fotos/armaf-odyssey-homme-black.webp",
+      "formaActual": "redondo",
+      "motivos": [
+        "baja resolución: el frasco mide 454 px de alto (mínimo 800)",
+        "transparencias dentro del frasco (6 % del contorno)",
+        "pieza que sobresale a la derecha (entre el 2 y el 29 % del alto, 56 % del ancho)",
+        "silueta asimétrica (16 %)"
+      ],
+      "avisos": [],
+      "sha256": "3e7b0ed1e4454a66bb580a95864b90391254b41f7641a55094e9035f51d896ac",
+      "resolucion": {
+        "foto": "322x473",
+        "altoFrasco": 454
+      },
+      "transparencia": true,
+      "huecos": 0.06,
+      "asimetria": 0.16,
+      "salientes": [
+        {
+          "lado": "derecha",
+          "desde": 0.02,
+          "hasta": 0.29,
+          "exceso": 0.56
+        }
+      ],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "redondo",
+      "formaDudosa": false,
+      "formaMotivo": "por el nombre de la línea",
+      "arcoBase": 0.12,
+      "sugerido": {
+        "forma": "redondo",
+        "recorteDer": 0.15
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "armaf-odyssey-mega",
+      "nombre": "Armaf Odyssey Mega 100 ml",
+      "archivo": "fotos/armaf-odyssey-mega.webp",
+      "formaActual": "redondo",
+      "motivos": [
+        "transparencias dentro del frasco (6 % del contorno)",
+        "pieza que sobresale a la derecha (entre el 2 y el 23 % del alto, 59 % del ancho)",
+        "silueta asimétrica (14 %)",
+        "forma dudosa: la base es recta en la foto: confirmar que el frasco sea redondo"
+      ],
+      "avisos": [],
+      "sha256": "59afac601578e68e4ec0de7918c03b040843ccf1d0d8cc7ca3a4627ec97fee48",
+      "resolucion": {
+        "foto": "627x998",
+        "altoFrasco": 960
+      },
+      "transparencia": true,
+      "huecos": 0.06,
+      "asimetria": 0.14,
+      "salientes": [
+        {
+          "lado": "derecha",
+          "desde": 0.02,
+          "hasta": 0.23,
+          "exceso": 0.59
+        }
+      ],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "redondo",
+      "formaDudosa": true,
+      "formaMotivo": "la base es recta en la foto: confirmar que el frasco sea redondo",
+      "arcoBase": 0,
+      "sugerido": {
+        "forma": "redondo",
+        "recorteDer": 0.08
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "armaf-odyssey-limoni",
+      "nombre": "Armaf Odyssey Limoni 100 ml",
+      "archivo": "fotos/armaf-odyssey-limoni.webp",
+      "formaActual": "redondo",
+      "motivos": [
+        "transparencias dentro del frasco (6 % del contorno)",
+        "pieza que sobresale a la derecha (entre el 0 y el 26 % del alto, 57 % del ancho)",
+        "silueta asimétrica (16 %)"
+      ],
+      "avisos": [],
+      "sha256": "99fffc357e95f1473b87685ecaa0aa0a344b582438a9fdc316f344c2e5cb909b",
+      "resolucion": {
+        "foto": "604x849",
+        "altoFrasco": 816
+      },
+      "transparencia": true,
+      "huecos": 0.06,
+      "asimetria": 0.16,
+      "salientes": [
+        {
+          "lado": "derecha",
+          "desde": 0,
+          "hasta": 0.26,
+          "exceso": 0.57
+        }
+      ],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "redondo",
+      "formaDudosa": false,
+      "formaMotivo": "por el nombre de la línea",
+      "arcoBase": 0.12,
+      "sugerido": {
+        "forma": "redondo",
+        "recorteDer": 0.11
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "armaf-odyssey-artisto",
+      "nombre": "Armaf Odyssey Artisto 100 ml",
+      "archivo": "fotos/armaf-odyssey-artisto.webp",
+      "formaActual": "redondo",
+      "motivos": [
+        "transparencias dentro del frasco (6 % del contorno)",
+        "pieza que sobresale a la derecha (entre el 0 y el 25 % del alto, 54 % del ancho)",
+        "silueta asimétrica (15 %)"
+      ],
+      "avisos": [],
+      "sha256": "93a6c289264d437585836f38bb06e7db5e6ec2b54fb1719147400019102f1290",
+      "resolucion": {
+        "foto": "852x1200",
+        "altoFrasco": 1154
+      },
+      "transparencia": true,
+      "huecos": 0.06,
+      "asimetria": 0.15,
+      "salientes": [
+        {
+          "lado": "derecha",
+          "desde": 0,
+          "hasta": 0.25,
+          "exceso": 0.54
+        }
+      ],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "redondo",
+      "formaDudosa": false,
+      "formaMotivo": "por el nombre de la línea",
+      "arcoBase": 0.09,
+      "sugerido": {
+        "forma": "redondo",
+        "recorteDer": 0.11
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "armaf-odyssey-candee",
+      "nombre": "Armaf Odyssey Candee",
+      "archivo": "fotos/armaf-odyssey-candee.webp",
+      "formaActual": "redondo",
+      "motivos": [
+        "transparencias dentro del frasco (17 % del contorno)",
+        "pieza que sobresale a la derecha (entre el 0 y el 27 % del alto, 59 % del ancho)",
+        "silueta asimétrica (17 %)"
+      ],
+      "avisos": [],
+      "sha256": "5ee0d0d7f23106f1b2d780e69e78a31eef9873ee67c752aea856fd902d99dfbf",
+      "resolucion": {
+        "foto": "674x956",
+        "altoFrasco": 919
+      },
+      "transparencia": true,
+      "huecos": 0.17,
+      "asimetria": 0.17,
+      "salientes": [
+        {
+          "lado": "derecha",
+          "desde": 0,
+          "hasta": 0.27,
+          "exceso": 0.59
+        }
+      ],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "redondo",
+      "formaDudosa": false,
+      "formaMotivo": "por el nombre de la línea",
+      "arcoBase": 0.12,
+      "sugerido": {
+        "forma": "redondo",
+        "recorteDer": 0.11
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "armaf-cdn-women",
+      "nombre": "Armaf Club de Nuit Women",
+      "archivo": "fotos/armaf-cdn-women.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "transparencias dentro del frasco (7 % del contorno)",
+        "la base termina en punta (bisel de la foto)"
+      ],
+      "avisos": [],
+      "sha256": "5d82f758587cb4c6da82118158177249bd71d2a237b5699d176da2c47c53aa3e",
+      "resolucion": {
+        "foto": "638x998",
+        "altoFrasco": 960
+      },
+      "transparencia": true,
+      "huecos": 0.07,
+      "asimetria": 0.04,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": true,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.15,
+      "sugerido": {
+        "forma": "cuadrado",
+        "recorteAbajo": 0.04
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "armaf-cdn-intense-man",
+      "nombre": "Armaf Club de Nuit Intense Man 105 ml",
+      "archivo": "fotos/armaf-cdn-intense-man.webp",
+      "formaActual": "cuadrado",
+      "motivos": [],
+      "avisos": [],
+      "sha256": "4ed9dc49e948898c7450c3e3167196048ed8bdeb4bc7fc201a826921d734a4e9",
+      "resolucion": {
+        "foto": "619x996",
+        "altoFrasco": 958
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0.02,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.1,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "verde"
+    },
+    {
+      "id": "armaf-cdn-precieux",
+      "nombre": "Armaf Club de Nuit Precieux 55 ml",
+      "archivo": "fotos/armaf-cdn-precieux.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "la base termina en punta (bisel de la foto)"
+      ],
+      "avisos": [],
+      "sha256": "5764e646a21d85c5bdc1f30718d9eea52fbced8f17457b1f92fed1bfd2e0acc1",
+      "resolucion": {
+        "foto": "500x960",
+        "altoFrasco": 945
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0.04,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": true,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.15,
+      "sugerido": {
+        "forma": "cuadrado",
+        "recorteAbajo": 0.03
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "armaf-cdn-urban-man-elixir",
+      "nombre": "Armaf Club de Nuit Urban Man Elixir 105 ml",
+      "archivo": "fotos/armaf-cdn-urban-man-elixir.webp",
+      "formaActual": "cuadrado",
+      "motivos": [],
+      "avisos": [],
+      "sha256": "bd77ac442d1462f20034318294be1cc99535d2bad5b0a357559d64014b92bffe",
+      "resolucion": {
+        "foto": "602x1003",
+        "altoFrasco": 963
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "verde"
+    },
+    {
+      "id": "armaf-cdn-iconic",
+      "nombre": "Armaf Club de Nuit Iconic 105 ml",
+      "archivo": "fotos/armaf-cdn-iconic.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 458 px de alto (mínimo 800)",
+        "pieza que sobresale a la izquierda (entre el 96 y el 100 % del alto, 108 % del ancho)",
+        "la tapa termina en punta (bisel de la foto)",
+        "la base termina en punta (bisel de la foto)"
+      ],
+      "avisos": [],
+      "sha256": "fb3aa55daec94e6b5527b8dda445c8f8bfbba3c63014a2d14c5cba5c205f10cd",
+      "resolucion": {
+        "foto": "293x476",
+        "altoFrasco": 458
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0.07,
+      "salientes": [
+        {
+          "lado": "izquierda",
+          "desde": 0.96,
+          "hasta": 1,
+          "exceso": 1.08
+        }
+      ],
+      "puntaArriba": true,
+      "puntaAbajo": true,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.25,
+      "sugerido": {
+        "forma": "cuadrado",
+        "recorteArriba": 0.02,
+        "recorteAbajo": 0.04
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "armaf-cdn-untold",
+      "nombre": "Armaf Club de Nuit Untold 105 ml",
+      "archivo": "fotos/armaf-cdn-untold.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 563 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "3437d4a884a8a7f0b4a16537aed4bc6a1beb9773b842cf79bb00559527db64ec",
+      "resolucion": {
+        "foto": "354x586",
+        "altoFrasco": 563
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "armaf-king-checkmate",
+      "nombre": "Armaf King Checkmate 100 ml",
+      "archivo": "fotos/armaf-king-checkmate.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "forma dudosa: la base es muy curva (0.57): puede ser redondo u ovalado"
+      ],
+      "avisos": [],
+      "sha256": "ef92a8f0b81ff51c59c23d8291bdba366f0270270bbe4fb323211560033be5f3",
+      "resolucion": {
+        "foto": "700x1200",
+        "altoFrasco": 1154
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0.06,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": true,
+      "formaMotivo": "la base es muy curva (0.57): puede ser redondo u ovalado",
+      "arcoBase": 0.57,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "armaf-dunescape",
+      "nombre": "Armaf Dunescape 100 ml",
+      "archivo": "fotos/armaf-dunescape.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 363 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "872591b52134453403da04400af74b6aa36e5e5fcde1aca4b605a24f1dc10006",
+      "resolucion": {
+        "foto": "198x378",
+        "altoFrasco": 363
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "al-haramain-amber-oud-gold",
+      "nombre": "Al Haramain Amber Oud Gold Edition EDP 120 ml",
+      "archivo": "fotos/al-haramain-amber-oud-gold.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 468 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "ea56125e6eacbd7092b7f570abea3c0cc5cae11b007c90c662d4d5ceaf34d02f",
+      "resolucion": {
+        "foto": "285x487",
+        "altoFrasco": 468
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0.02,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.11,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "al-haramain-aqua-dubai",
+      "nombre": "Al Haramain Aqua Dubai 100 ml",
+      "archivo": "fotos/al-haramain-aqua-dubai.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 453 px de alto (mínimo 800)",
+        "pieza que sobresale a la izquierda (entre el 96 y el 100 % del alto, 89 % del ancho)",
+        "la base termina en punta (bisel de la foto)"
+      ],
+      "avisos": [],
+      "sha256": "454106301e153291a6cc03f2fb2c7f17406723f7673d9b8ca8e0265673792507",
+      "resolucion": {
+        "foto": "264x471",
+        "altoFrasco": 453
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0.07,
+      "salientes": [
+        {
+          "lado": "izquierda",
+          "desde": 0.96,
+          "hasta": 1,
+          "exceso": 0.89
+        }
+      ],
+      "puntaArriba": false,
+      "puntaAbajo": true,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.29,
+      "sugerido": {
+        "forma": "cuadrado",
+        "recorteAbajo": 0.04
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "al-haramain-dubai-night",
+      "nombre": "Al Haramain Dubai Night 100 ml",
+      "archivo": "fotos/al-haramain-dubai-night.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 365 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "60cc4aeed746430f9f158924f33f5ecb6af262d4b6c27babd50937ec329d0774",
+      "resolucion": {
+        "foto": "203x380",
+        "altoFrasco": 365
+      },
+      "transparencia": true,
+      "huecos": 0,
+      "asimetria": 0,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "bharara-king-edp-100",
+      "nombre": "Bharara King EDP 100 ml",
+      "archivo": "fotos/bharara-king-edp-100.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "casi igual a bharara-king-parfum (diferencia 3.0): revisar que no sea la misma foto",
+        "baja resolución: el frasco mide 457 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "6e2f6afad43a69f45d7b6dd087076095239b7850b9ff4a7753c413f37b3e052b",
+      "resolucion": {
+        "foto": "201x477",
+        "altoFrasco": 457
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0.02,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.11,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "casiIgualA": [
+        "bharara-king-parfum (diferencia 3.0)"
+      ],
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "bharara-king-parfum",
+      "nombre": "Bharara King Parfum 100 ml",
+      "archivo": "fotos/bharara-king-parfum.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "casi igual a bharara-king-edp-100 (diferencia 3.0): revisar que no sea la misma foto"
+      ],
+      "avisos": [],
+      "sha256": "95689900831b449530cc208c9ae630889f4440af57b075c5e27a88ce17c69e35",
+      "resolucion": {
+        "foto": "416x1007",
+        "altoFrasco": 968
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.11,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "casiIgualA": [
+        "bharara-king-edp-100 (diferencia 3.0)"
+      ],
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "lattafa-honor-glory",
+      "nombre": "Lattafa Honor & Glory 100 ml",
+      "archivo": "fotos/lattafa-honor-glory.webp",
+      "formaActual": "cuadrado",
+      "motivos": [],
+      "avisos": [],
+      "sha256": "cd5bf78de5089ec4baf9ea81eaff96f817fd64e7e9ec2e4ab5796c5900e5b802",
+      "resolucion": {
+        "foto": "475x850",
+        "altoFrasco": 818
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0.03,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.07,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "verde"
+    },
+    {
+      "id": "lattafa-sublime",
+      "nombre": "Lattafa Sublime 100 ml",
+      "archivo": "fotos/lattafa-sublime.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 411 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "77c572dca19a2412140bb5eb028b8835bdaabe9fa6e2bba9a2977b01fecc35e1",
+      "resolucion": {
+        "foto": "235x428",
+        "altoFrasco": 411
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "lattafa-fakhar-men",
+      "nombre": "Lattafa Fakhar Men 100 ml",
+      "archivo": "fotos/lattafa-fakhar-men.webp",
+      "formaActual": "plano",
+      "motivos": [
+        "transparencias dentro del frasco (4 % del contorno)"
+      ],
+      "avisos": [],
+      "sha256": "30facbd04191db8f6bc61b4283fe779ec16b6e17bab5ba3fd6fbdf4d18c9716e",
+      "resolucion": {
+        "foto": "647x1000",
+        "altoFrasco": 997
+      },
+      "transparencia": true,
+      "huecos": 0.04,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "plano",
+      "formaDudosa": false,
+      "formaMotivo": "por el nombre (el grosor no se ve en una foto de frente)",
+      "arcoBase": 0.34,
+      "sugerido": {
+        "forma": "plano"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "lattafa-asad-elixir",
+      "nombre": "Lattafa Asad Elixir 100 ml",
+      "archivo": "fotos/lattafa-asad-elixir.webp",
+      "formaActual": "redondo",
+      "motivos": [],
+      "avisos": [],
+      "sha256": "cbc56277557b24f373e837ff520930f45e91b5d3dea6eab219127f079719aa0c",
+      "resolucion": {
+        "foto": "537x1200",
+        "altoFrasco": 1152
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "redondo",
+      "formaDudosa": false,
+      "formaMotivo": "por el nombre de la línea",
+      "arcoBase": 0.19,
+      "sugerido": {
+        "forma": "redondo"
+      },
+      "semaforo": "verde"
+    },
+    {
+      "id": "lattafa-asad-bourbon",
+      "nombre": "Lattafa Asad Bourbon 100 ml",
+      "archivo": "fotos/lattafa-asad-bourbon.webp",
+      "formaActual": "redondo",
+      "motivos": [
+        "baja resolución: el frasco mide 759 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "54a3eff69a2ea7c59567cd09fcd9e3af6cb0537bbf0094ada32ec46aac16cb0b",
+      "resolucion": {
+        "foto": "365x790",
+        "altoFrasco": 759
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0.02,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "redondo",
+      "formaDudosa": false,
+      "formaMotivo": "por el nombre de la línea",
+      "arcoBase": 0.13,
+      "sugerido": {
+        "forma": "redondo"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "lattafa-khamrah",
+      "nombre": "Lattafa Khamrah 100 ml",
+      "archivo": "fotos/lattafa-khamrah.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "transparencias dentro del frasco (7 % del contorno)"
+      ],
+      "avisos": [],
+      "sha256": "18b3b6261b62d0f9ce5fa0cfd0d81155f2625ae8bab826724a666db1c984f0b7",
+      "resolucion": {
+        "foto": "531x843",
+        "altoFrasco": 808
+      },
+      "transparencia": true,
+      "huecos": 0.07,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "lattafa-khamrah-qahwa",
+      "nombre": "Lattafa Khamrah Qahwa 100 ml",
+      "archivo": "fotos/lattafa-khamrah-qahwa.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 378 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "fff356cbb80c40885f83ab8f948e8c2643256ded6a538f3ed1db6d9684212c53",
+      "resolucion": {
+        "foto": "267x395",
+        "altoFrasco": 378
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "lattafa-his-confession",
+      "nombre": "Lattafa His Confession 100 ml",
+      "archivo": "fotos/lattafa-his-confession.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 487 px de alto (mínimo 800)",
+        "transparencias dentro del frasco (4 % del contorno)",
+        "pieza que sobresale a la izquierda (entre el 0 y el 22 % del alto, 72 % del ancho)",
+        "silueta asimétrica (18 %)"
+      ],
+      "avisos": [],
+      "sha256": "76912e9314749972d4a6477cc4c86916092099997cefbde37a131723255cf8ff",
+      "resolucion": {
+        "foto": "159x488",
+        "altoFrasco": 487
+      },
+      "transparencia": true,
+      "huecos": 0.04,
+      "asimetria": 0.18,
+      "salientes": [
+        {
+          "lado": "izquierda",
+          "desde": 0,
+          "hasta": 0.22,
+          "exceso": 0.72
+        }
+      ],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0,
+      "sugerido": {
+        "forma": "cuadrado",
+        "recorteIzq": 0.07
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "lattafa-qaed-al-fursan-negro",
+      "nombre": "Lattafa Qaed Al Fursan Negro 90 ml",
+      "archivo": "fotos/lattafa-qaed-al-fursan-negro.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 418 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "a67f0fce1d66abba5a0a1a444ce7b89e13f1cc941c59b53903bedb3277dbbced",
+      "resolucion": {
+        "foto": "315x434",
+        "altoFrasco": 418
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "lattafa-opulent-dubai",
+      "nombre": "Lattafa Opulent Dubai 100 ml",
+      "archivo": "fotos/lattafa-opulent-dubai.webp",
+      "formaActual": "redondo",
+      "motivos": [
+        "baja resolución: el frasco mide 455 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "9474e34d5132a21141c2fe99f935ba7b757878eb9fa295520735289c6dea80ef",
+      "resolucion": {
+        "foto": "290x474",
+        "altoFrasco": 455
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "redondo",
+      "formaDudosa": false,
+      "formaMotivo": "por el nombre de la línea",
+      "arcoBase": 0.2,
+      "sugerido": {
+        "forma": "redondo"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "lattafa-atlas",
+      "nombre": "Lattafa Atlas 55 ml",
+      "archivo": "fotos/lattafa-atlas.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 627 px de alto (mínimo 800)",
+        "transparencias dentro del frasco (4 % del contorno)",
+        "pieza que sobresale a la izquierda (entre el 11 y el 25 % del alto, 45 % del ancho)"
+      ],
+      "avisos": [],
+      "sha256": "aae1de5d60e07b3b9c40e285b90fe03ac81d7376d0cff3a30a656e170c8d1677",
+      "resolucion": {
+        "foto": "394x654",
+        "altoFrasco": 627
+      },
+      "transparencia": true,
+      "huecos": 0.04,
+      "asimetria": 0.08,
+      "salientes": [
+        {
+          "lado": "izquierda",
+          "desde": 0.11,
+          "hasta": 0.25,
+          "exceso": 0.45
+        }
+      ],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.08,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "lattafa-art-of-universe",
+      "nombre": "Lattafa Art of Universe 100 ml",
+      "archivo": "fotos/lattafa-art-of-universe.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 467 px de alto (mínimo 800)",
+        "la tapa termina en punta (bisel de la foto)"
+      ],
+      "avisos": [],
+      "sha256": "ade14efa4b72212ef49533fdcb830ecfe7f2c0c0472ddfaf40b36502bdf549bd",
+      "resolucion": {
+        "foto": "235x486",
+        "altoFrasco": 467
+      },
+      "transparencia": true,
+      "huecos": 0,
+      "asimetria": 0,
+      "salientes": [],
+      "puntaArriba": true,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0,
+      "sugerido": {
+        "forma": "cuadrado",
+        "recorteArriba": 0.03
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "lattafa-vintage-radio",
+      "nombre": "Lattafa Vintage Radio 100 ml",
+      "archivo": "fotos/lattafa-vintage-radio.webp",
+      "formaActual": "cuadrado",
+      "motivos": [],
+      "avisos": [],
+      "sha256": "c7d9c4e3ff6fc2dd705d3c9e1c6eecdeea12f5c74166335d9b781b6412713fc9",
+      "resolucion": {
+        "foto": "502x905",
+        "altoFrasco": 870
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "verde"
+    },
+    {
+      "id": "lattafa-the-kingdom",
+      "nombre": "Lattafa The Kingdom 100 ml",
+      "archivo": "fotos/lattafa-the-kingdom.webp",
+      "formaActual": "cuadrado",
+      "motivos": [],
+      "avisos": [],
+      "sha256": "2ae61c8c234a06d87e71e48ed6f447f048f1c32a5f18d670779689912e5adc97",
+      "resolucion": {
+        "foto": "666x1200",
+        "altoFrasco": 1130
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "verde"
+    },
+    {
+      "id": "lattafa-teriaq-intense",
+      "nombre": "Lattafa Teriaq Intense",
+      "archivo": "fotos/lattafa-teriaq-intense.webp",
+      "formaActual": "redondo",
+      "motivos": [
+        "la tapa termina en punta (bisel de la foto)"
+      ],
+      "avisos": [],
+      "sha256": "3e955912d3d0a2cab3ddaddf01c5fddf90056934b74769d45bef02794596c55a",
+      "resolucion": {
+        "foto": "354x999",
+        "altoFrasco": 960
+      },
+      "transparencia": true,
+      "huecos": 0.03,
+      "asimetria": 0.03,
+      "salientes": [],
+      "puntaArriba": true,
+      "puntaAbajo": false,
+      "formaSugerida": "redondo",
+      "formaDudosa": false,
+      "formaMotivo": "por el nombre de la línea",
+      "arcoBase": 0.1,
+      "sugerido": {
+        "forma": "redondo",
+        "recorteArriba": 0.04
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "lattafa-confidential-gold",
+      "nombre": "Lattafa Confidential Gold 100 ml",
+      "archivo": "fotos/lattafa-confidential-gold.webp",
+      "formaActual": "redondo",
+      "motivos": [
+        "baja resolución: el frasco mide 197 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "8ce18ad578ff39188b3fb532aa1a254df61f73081456aca31b3d021e7dbade73",
+      "resolucion": {
+        "foto": "165x205",
+        "altoFrasco": 197
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "redondo",
+      "formaDudosa": false,
+      "formaMotivo": "por el nombre de la línea",
+      "arcoBase": 0.1,
+      "sugerido": {
+        "forma": "redondo"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "lattafa-maahir-legacy",
+      "nombre": "Lattafa Maahir Legacy",
+      "archivo": "fotos/lattafa-maahir-legacy.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 560 px de alto (mínimo 800)",
+        "pieza que sobresale a la izquierda (entre el 0 y el 8 % del alto, 57 % del ancho)",
+        "pieza que sobresale a la izquierda (entre el 17 y el 24 % del alto, 39 % del ancho)",
+        "pieza que sobresale a la izquierda (entre el 30 y el 35 % del alto, 45 % del ancho)",
+        "pieza que sobresale a la izquierda (entre el 92 y el 100 % del alto, 18 % del ancho)",
+        "silueta asimétrica (22 %)",
+        "la tapa termina en punta (bisel de la foto)"
+      ],
+      "avisos": [],
+      "sha256": "e49c5a81073540ee364c5431f4fac60199ba94892cb31256b0b2962806295c75",
+      "resolucion": {
+        "foto": "217x583",
+        "altoFrasco": 560
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0.22,
+      "salientes": [
+        {
+          "lado": "izquierda",
+          "desde": 0,
+          "hasta": 0.08,
+          "exceso": 0.57
+        },
+        {
+          "lado": "izquierda",
+          "desde": 0.17,
+          "hasta": 0.24,
+          "exceso": 0.39
+        },
+        {
+          "lado": "izquierda",
+          "desde": 0.3,
+          "hasta": 0.35,
+          "exceso": 0.45
+        },
+        {
+          "lado": "izquierda",
+          "desde": 0.92,
+          "hasta": 1,
+          "exceso": 0.18
+        }
+      ],
+      "puntaArriba": true,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.2,
+      "sugerido": {
+        "forma": "cuadrado",
+        "recorteIzq": 0.07,
+        "recorteArriba": 0.04
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "lattafa-hayaati-black",
+      "nombre": "Lattafa Hayaati Black 100 ml",
+      "archivo": "fotos/lattafa-hayaati-black.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "transparencias dentro del frasco (4 % del contorno)"
+      ],
+      "avisos": [],
+      "sha256": "82825c4920973512a3860f4c47ff6e3156d3a92ae019e81a35e9b36c70664df2",
+      "resolucion": {
+        "foto": "457x1200",
+        "altoFrasco": 1152
+      },
+      "transparencia": true,
+      "huecos": 0.04,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.13,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "lattafa-eclaire",
+      "nombre": "Lattafa Eclaire 100 ml",
+      "archivo": "fotos/lattafa-eclaire.webp",
+      "formaActual": "redondo",
+      "motivos": [
+        "baja resolución: el frasco mide 561 px de alto (mínimo 800)",
+        "pieza que sobresale a la derecha (entre el 0 y el 5 % del alto, 51 % del ancho)",
+        "forma dudosa: la base es recta en la foto: confirmar que el frasco sea redondo"
+      ],
+      "avisos": [],
+      "sha256": "ca9884e204d6261afd52fcfbcb8326301870c1054ca08137c383fa249ba38550",
+      "resolucion": {
+        "foto": "227x585",
+        "altoFrasco": 561
+      },
+      "transparencia": true,
+      "huecos": 0.03,
+      "asimetria": 0.09,
+      "salientes": [
+        {
+          "lado": "derecha",
+          "desde": 0,
+          "hasta": 0.05,
+          "exceso": 0.51
+        }
+      ],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "redondo",
+      "formaDudosa": true,
+      "formaMotivo": "la base es recta en la foto: confirmar que el frasco sea redondo",
+      "arcoBase": 0,
+      "sugerido": {
+        "forma": "redondo",
+        "recorteDer": 0.03
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "lattafa-jouri",
+      "nombre": "Lattafa Jouri 100 ml",
+      "archivo": "fotos/lattafa-jouri.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 460 px de alto (mínimo 800)",
+        "forma dudosa: la base es muy curva (0.37): puede ser redondo u ovalado"
+      ],
+      "avisos": [],
+      "sha256": "cd9fe82570aaf0f7f4cdd533b1efa5563eb363366c104ea5ee38bab548d3f17e",
+      "resolucion": {
+        "foto": "225x478",
+        "altoFrasco": 460
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0.03,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": true,
+      "formaMotivo": "la base es muy curva (0.37): puede ser redondo u ovalado",
+      "arcoBase": 0.37,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "lattafa-yara-candy",
+      "nombre": "Lattafa Yara Candy 100 ml",
+      "archivo": "fotos/lattafa-yara-candy.webp",
+      "formaActual": "redondo",
+      "motivos": [
+        "transparencias dentro del frasco (4 % del contorno)"
+      ],
+      "avisos": [],
+      "sha256": "11616b3deec575a5560e6e7b46a6d41989a65429c31ae237400f1b5cde3fe35e",
+      "resolucion": {
+        "foto": "459x993",
+        "altoFrasco": 955
+      },
+      "transparencia": true,
+      "huecos": 0.04,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "redondo",
+      "formaDudosa": false,
+      "formaMotivo": "por el nombre de la línea",
+      "arcoBase": 0.1,
+      "sugerido": {
+        "forma": "redondo"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "lattafa-yara-rose",
+      "nombre": "Lattafa Yara Rose 100 ml",
+      "archivo": "fotos/lattafa-yara-rose.webp",
+      "formaActual": "redondo",
+      "motivos": [],
+      "avisos": [],
+      "sha256": "c4db08d8ffda3f3f5988d21029d32a426ce9dcc301910e6b26b0274577a17e81",
+      "resolucion": {
+        "foto": "421x875",
+        "altoFrasco": 839
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "redondo",
+      "formaDudosa": false,
+      "formaMotivo": "por el nombre de la línea",
+      "arcoBase": 0.2,
+      "sugerido": {
+        "forma": "redondo"
+      },
+      "semaforo": "verde"
+    },
+    {
+      "id": "lattafa-yara-tous",
+      "nombre": "Lattafa Yara Tous 100 ml",
+      "archivo": "fotos/lattafa-yara-tous.webp",
+      "formaActual": "redondo",
+      "motivos": [
+        "baja resolución: el frasco mide 708 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "ab34916fcdc8260586c9fbc5afaf41f206303fe41445d2abe8ef3797bafe35cc",
+      "resolucion": {
+        "foto": "338x736",
+        "altoFrasco": 708
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0.02,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "redondo",
+      "formaDudosa": false,
+      "formaMotivo": "por el nombre de la línea",
+      "arcoBase": 0.14,
+      "sugerido": {
+        "forma": "redondo"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "lattafa-yara-moi",
+      "nombre": "Lattafa Yara Moi 100 ml",
+      "archivo": "fotos/lattafa-yara-moi.webp",
+      "formaActual": "redondo",
+      "motivos": [
+        "baja resolución: el frasco mide 769 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "6b83045e2e1d8487242529b9c31c7f29321f662d58c95226ee7f33254ec2d498",
+      "resolucion": {
+        "foto": "354x799",
+        "altoFrasco": 769
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0.02,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "redondo",
+      "formaDudosa": false,
+      "formaMotivo": "por el nombre de la línea",
+      "arcoBase": 0.13,
+      "sugerido": {
+        "forma": "redondo"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "lattafa-yara-elixir",
+      "nombre": "Lattafa Yara Elixir 100 ml",
+      "archivo": "fotos/lattafa-yara-elixir.webp",
+      "formaActual": "redondo",
+      "motivos": [],
+      "avisos": [],
+      "sha256": "f8bb921cdf7da017cdece59d2a5b1ede2dd6392aa7fbb9d066fb717edeac414b",
+      "resolucion": {
+        "foto": "465x998",
+        "altoFrasco": 960
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "redondo",
+      "formaDudosa": false,
+      "formaMotivo": "por el nombre de la línea",
+      "arcoBase": 0.15,
+      "sugerido": {
+        "forma": "redondo"
+      },
+      "semaforo": "verde"
+    },
+    {
+      "id": "lattafa-angham",
+      "nombre": "Lattafa Angham 100 ml",
+      "archivo": "fotos/lattafa-angham.webp",
+      "formaActual": "cuadrado",
+      "motivos": [],
+      "avisos": [],
+      "sha256": "cf2cb8d35b9c31877bed842dbffe3faff9e308c80839a9d19a1904d8680defe1",
+      "resolucion": {
+        "foto": "626x1200",
+        "altoFrasco": 1153
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "verde"
+    },
+    {
+      "id": "lattafa-her-confession",
+      "nombre": "Lattafa Her Confession",
+      "archivo": "fotos/lattafa-her-confession.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "pieza que sobresale a la izquierda (entre el 0 y el 22 % del alto, 42 % del ancho)",
+        "pieza que sobresale a la derecha (entre el 24 y el 51 % del alto, 82 % del ancho)",
+        "pieza que sobresale a la izquierda (entre el 90 y el 94 % del alto, 28 % del ancho)",
+        "silueta asimétrica (28 %)"
+      ],
+      "avisos": [],
+      "sha256": "77297c104f1e649e4315c627aef33524749dc95e756b2f0399150e10631b2d04",
+      "resolucion": {
+        "foto": "285x893",
+        "altoFrasco": 877
+      },
+      "transparencia": true,
+      "huecos": 0.03,
+      "asimetria": 0.28,
+      "salientes": [
+        {
+          "lado": "izquierda",
+          "desde": 0,
+          "hasta": 0.22,
+          "exceso": 0.42
+        },
+        {
+          "lado": "derecha",
+          "desde": 0.24,
+          "hasta": 0.51,
+          "exceso": 0.82
+        },
+        {
+          "lado": "izquierda",
+          "desde": 0.9,
+          "hasta": 0.94,
+          "exceso": 0.28
+        }
+      ],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0,
+      "sugerido": {
+        "forma": "cuadrado",
+        "recorteDer": 0.11
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "lattafa-qimmah-women",
+      "nombre": "Lattafa Qimmah Women",
+      "archivo": "fotos/lattafa-qimmah-women.webp",
+      "formaActual": "redondo",
+      "motivos": [
+        "baja resolución: el frasco mide 560 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "d0fcb9c1a5f22ef5c323aa68bd1160a2eada837d33bfad447740f86e04df297b",
+      "resolucion": {
+        "foto": "288x584",
+        "altoFrasco": 560
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "redondo",
+      "formaDudosa": false,
+      "formaMotivo": "por el nombre de la línea",
+      "arcoBase": 0.08,
+      "sugerido": {
+        "forma": "redondo"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "lattafa-noble-blush",
+      "nombre": "Lattafa Noble Blush",
+      "archivo": "fotos/lattafa-noble-blush.webp",
+      "formaActual": "cuadrado",
+      "motivos": [],
+      "avisos": [],
+      "sha256": "927a56cf69b48b8683aaed17a5f3359b2196d352f2cd1b50b218bd0de46ec65a",
+      "resolucion": {
+        "foto": "464x845",
+        "altoFrasco": 812
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.07,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "verde"
+    },
+    {
+      "id": "lattafa-mayar",
+      "nombre": "Lattafa Mayar",
+      "archivo": "fotos/lattafa-mayar.webp",
+      "formaActual": "cuadrado",
+      "motivos": [],
+      "avisos": [],
+      "sha256": "33ea12efeae8045b2859fab8025ea94aa28e10bea03951ed096f903ff9965836",
+      "resolucion": {
+        "foto": "418x999",
+        "altoFrasco": 958
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.23,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "verde"
+    },
+    {
+      "id": "lattafa-pride-al-shukukh-silver",
+      "nombre": "Lattafa Pride Al Shukukh Silver 100 ml",
+      "archivo": "fotos/lattafa-pride-al-shukukh-silver.webp",
+      "formaActual": "cuadrado",
+      "motivos": [],
+      "avisos": [],
+      "sha256": "c6118bdda1a0616bbfd4fb647a125b003f60ddd3dbcc51c62b9e5bc9a8a0362f",
+      "resolucion": {
+        "foto": "528x1059",
+        "altoFrasco": 1018
+      },
+      "transparencia": true,
+      "huecos": 0,
+      "asimetria": 0,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "verde"
+    },
+    {
+      "id": "lattafa-pride-pisa",
+      "nombre": "Lattafa Pride Pisa 100 ml",
+      "archivo": "fotos/lattafa-pride-pisa.webp",
+      "formaActual": "redondo",
+      "motivos": [
+        "pieza que sobresale a la izquierda (entre el 0 y el 20 % del alto, 150 % del ancho)",
+        "la tapa termina en punta (bisel de la foto)",
+        "forma dudosa: la base es recta en la foto: confirmar que el frasco sea redondo"
+      ],
+      "avisos": [],
+      "sha256": "6c6b2702286dab17a825c3ee959e7293cc80fbcb7ada209f020b485abfaffceb",
+      "resolucion": {
+        "foto": "246x936",
+        "altoFrasco": 936
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0.09,
+      "salientes": [
+        {
+          "lado": "izquierda",
+          "desde": 0,
+          "hasta": 0.2,
+          "exceso": 1.5
+        }
+      ],
+      "puntaArriba": true,
+      "puntaAbajo": false,
+      "formaSugerida": "redondo",
+      "formaDudosa": true,
+      "formaMotivo": "la base es recta en la foto: confirmar que el frasco sea redondo",
+      "arcoBase": 0,
+      "sugerido": {
+        "forma": "redondo",
+        "recorteArriba": 0.03
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "rasasi-hawas-ice",
+      "nombre": "Rasasi Hawas Ice 100 ml",
+      "archivo": "fotos/rasasi-hawas-ice.webp",
+      "formaActual": "cuadrado",
+      "motivos": [],
+      "avisos": [],
+      "sha256": "5051177af44b018c4034ca439b0d6f045afa01e6a0a30911ab235a3bedf80519",
+      "resolucion": {
+        "foto": "619x1107",
+        "altoFrasco": 1061
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.26,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "verde"
+    },
+    {
+      "id": "rasasi-hawas-for-him",
+      "nombre": "Rasasi Hawas for Him 100 ml",
+      "archivo": "fotos/rasasi-hawas-for-him.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 560 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "48070f6a71667f5e13c97e58b986c83ac917cc43368810d8da05b047bf7f651c",
+      "resolucion": {
+        "foto": "340x583",
+        "altoFrasco": 560
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.25,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "rasasi-hawas-malibu",
+      "nombre": "Rasasi Hawas Malibú 100 ml",
+      "archivo": "fotos/rasasi-hawas-malibu.webp",
+      "formaActual": "cuadrado",
+      "motivos": [],
+      "avisos": [],
+      "sha256": "235d02d7f0f2fbf2391daee5a5f9aaa3b3d4248ac5823f907c745b1e148f214d",
+      "resolucion": {
+        "foto": "532x924",
+        "altoFrasco": 888
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.2,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "verde"
+    },
+    {
+      "id": "rasasi-hawas-fire",
+      "nombre": "Rasasi Hawas Fire 100 ml",
+      "archivo": "fotos/rasasi-hawas-fire.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "casi igual a rasasi-hawas-fire-2 (diferencia 0.6): revisar que no sea la misma foto",
+        "baja resolución: el frasco mide 395 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "1aa97a2901d0f90ee1ad6febc8b56d59c834c7cc4c848ecfe4e2a13b391adba4",
+      "resolucion": {
+        "foto": "239x412",
+        "altoFrasco": 395
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.27,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "casiIgualA": [
+        "rasasi-hawas-fire-2 (diferencia 0.6)"
+      ],
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "rasasi-hawas-tropical",
+      "nombre": "Rasasi Hawas Tropical 100 ml",
+      "archivo": "fotos/rasasi-hawas-tropical.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 445 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "3dfab0ba60b48d6146275f5ea1db3ce52879a70f581776960aa502d470f31054",
+      "resolucion": {
+        "foto": "266x464",
+        "altoFrasco": 445
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.28,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "rasasi-hawas-verde",
+      "nombre": "Rasasi Hawas Verde 100 ml",
+      "archivo": "fotos/rasasi-hawas-verde.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 454 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "94c3c73c33de3a224c6b76024799fcb6cfee534f4825fec1d0d45f6d780ffbcb",
+      "resolucion": {
+        "foto": "279x473",
+        "altoFrasco": 454
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.27,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "rasasi-hawas-elixir",
+      "nombre": "Rasasi Hawas Elixir 100 ml",
+      "archivo": "fotos/rasasi-hawas-elixir.webp",
+      "formaActual": "cuadrado",
+      "motivos": [],
+      "avisos": [],
+      "sha256": "fa05f619199319bb22b5e84177d91fd00fc9ccd46a22ff1e0b8dc927ffe87594",
+      "resolucion": {
+        "foto": "582x1009",
+        "altoFrasco": 967
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.26,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "verde"
+    },
+    {
+      "id": "rasasi-hawas-fire-2",
+      "nombre": "Rasasi Hawas Fire 100 ml",
+      "archivo": "fotos/rasasi-hawas-fire-2.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "casi igual a rasasi-hawas-fire (diferencia 0.6): revisar que no sea la misma foto",
+        "baja resolución: el frasco mide 394 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "9d7a1934f890537a5c7a509a03e56401f70ff0c1289d9d9d7f838b4809aa4f72",
+      "resolucion": {
+        "foto": "239x412",
+        "altoFrasco": 394
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.27,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "casiIgualA": [
+        "rasasi-hawas-fire (diferencia 0.6)"
+      ],
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "rasasi-hawas-kobra",
+      "nombre": "Rasasi Hawas Kobra",
+      "archivo": "fotos/rasasi-hawas-kobra.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 469 px de alto (mínimo 800)",
+        "transparencias dentro del frasco (4 % del contorno)"
+      ],
+      "avisos": [],
+      "sha256": "578a9df9d4c30e1cd05f9a29418c52f0c13099cf848c330e1daecbc842d87dd3",
+      "resolucion": {
+        "foto": "279x488",
+        "altoFrasco": 469
+      },
+      "transparencia": true,
+      "huecos": 0.04,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.23,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "rasasi-hawas-diva",
+      "nombre": "Rasasi Hawas Diva",
+      "archivo": "fotos/rasasi-hawas-diva.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 712 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "051eb51d8eef48e1848957f3acff6539d0b1cd0f5d413f9a1b097d7039a60dc1",
+      "resolucion": {
+        "foto": "410x720",
+        "altoFrasco": 712
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.26,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "french-avenue-liquid-brun",
+      "nombre": "French Avenue Liquid Brun 100 ml",
+      "archivo": "fotos/french-avenue-liquid-brun.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 797 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "ce31412311055fa9399ac538aa7b70589d9b433bad1489d70d194dfc0b80300e",
+      "resolucion": {
+        "foto": "339x830",
+        "altoFrasco": 797
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0.03,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.14,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "french-avenue-veneno",
+      "nombre": "French Avenue Veneno 100 ml",
+      "archivo": "fotos/french-avenue-veneno.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 653 px de alto (mínimo 800)",
+        "forma dudosa: la base es muy curva (0.31): puede ser redondo u ovalado"
+      ],
+      "avisos": [],
+      "sha256": "1636a87253818958151eb47bf2c3432600aaf789de9ad640a266fba5947d6db0",
+      "resolucion": {
+        "foto": "250x680",
+        "altoFrasco": 653
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0.05,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": true,
+      "formaMotivo": "la base es muy curva (0.31): puede ser redondo u ovalado",
+      "arcoBase": 0.31,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "french-avenue-atlantis-extrait",
+      "nombre": "French Avenue Atlantis Extrait 100 ml",
+      "archivo": "fotos/french-avenue-atlantis-extrait.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 460 px de alto (mínimo 800)",
+        "pieza que sobresale a la derecha (entre el 0 y el 5 % del alto, 164 % del ancho)",
+        "silueta asimétrica (11 %)",
+        "la tapa termina en punta (bisel de la foto)"
+      ],
+      "avisos": [],
+      "sha256": "d7f12ce4ab527daaa936290502bf0e7ebda7cecd764c913e82f4ff8cbf26a79a",
+      "resolucion": {
+        "foto": "248x478",
+        "altoFrasco": 460
+      },
+      "transparencia": true,
+      "huecos": 0.03,
+      "asimetria": 0.11,
+      "salientes": [
+        {
+          "lado": "derecha",
+          "desde": 0,
+          "hasta": 0.05,
+          "exceso": 1.64
+        }
+      ],
+      "puntaArriba": true,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.09,
+      "sugerido": {
+        "forma": "cuadrado",
+        "recorteArriba": 0.04
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "french-avenue-vulcan-feu",
+      "nombre": "French Avenue Vulcan Feu",
+      "archivo": "fotos/french-avenue-vulcan-feu.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 469 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "757b7ccc0b1fde0fe7381cdbdf2d237fc33e1b3038bdc107d0b132530f195fe6",
+      "resolucion": {
+        "foto": "174x488",
+        "altoFrasco": 469
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0.02,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "french-avenue-spectre-ghost",
+      "nombre": "French Avenue Spectre Ghost 100 ml",
+      "archivo": "fotos/french-avenue-spectre-ghost.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 689 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "3e61ae4c380902ed327afff4d00b67f3d83145be5c59dac0084e32c2b02eefb8",
+      "resolucion": {
+        "foto": "484x711",
+        "altoFrasco": 689
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0.03,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "afnan-9pm",
+      "nombre": "Afnan 9PM 100 ml",
+      "archivo": "fotos/afnan-9pm.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "La foto es la del 9PM Night Out (archivo idéntico a afnan-9pm-night-out). Falta la foto del 9PM común.",
+        "archivo idéntico a afnan-9pm-night-out: al menos una de las dos fotos es de otro producto",
+        "baja resolución: el frasco mide 711 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "05936fed226e4c46e8509b12bbbf76edbf49550caf616e2d541a666148bfbac1",
+      "resolucion": {
+        "foto": "328x739",
+        "altoFrasco": 711
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.13,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "duplicadoDe": [
+        "afnan-9pm-night-out"
+      ],
+      "semaforo": "rojo"
+    },
+    {
+      "id": "afnan-9pm-night-out",
+      "nombre": "Afnan 9PM Night Out 100 ml",
+      "archivo": "fotos/afnan-9pm-night-out.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "archivo idéntico a afnan-9pm: al menos una de las dos fotos es de otro producto",
+        "baja resolución: el frasco mide 711 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "05936fed226e4c46e8509b12bbbf76edbf49550caf616e2d541a666148bfbac1",
+      "resolucion": {
+        "foto": "328x739",
+        "altoFrasco": 711
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.13,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "duplicadoDe": [
+        "afnan-9pm"
+      ],
+      "semaforo": "rojo"
+    },
+    {
+      "id": "afnan-9pm-elixir",
+      "nombre": "Afnan 9PM Elixir 100 ml",
+      "archivo": "fotos/afnan-9pm-elixir.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 470 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "97f0415fa75a652607148369ceba611c8416f0d8c0efa0b4b8981a569aef0170",
+      "resolucion": {
+        "foto": "218x488",
+        "altoFrasco": 470
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.15,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "afnan-9am-dive",
+      "nombre": "Afnan 9AM Dive 100 ml",
+      "archivo": "fotos/afnan-9am-dive.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 511 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "5aa207632a65a70efd5a0e768c40e39a20e8366af843894a9b1753fcfafcadab",
+      "resolucion": {
+        "foto": "233x533",
+        "altoFrasco": 511
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.19,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "afnan-turathi-blue",
+      "nombre": "Afnan Turathi Blue 100 ml",
+      "archivo": "fotos/afnan-turathi-blue.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 455 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "2806237680cacb591da06197f2e9ad592f22b12cae87abab6ea689660119a551",
+      "resolucion": {
+        "foto": "319x473",
+        "altoFrasco": 455
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.24,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "maison-alhambra-philos-pura",
+      "nombre": "Maison Alhambra Philos Pura 100 ml",
+      "archivo": "fotos/maison-alhambra-philos-pura.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 559 px de alto (mínimo 800)",
+        "transparencias dentro del frasco (6 % del contorno)"
+      ],
+      "avisos": [],
+      "sha256": "8c71cde36f1ca3f60df4799108482e59df4f29eda0f0df7bf4cd5f78b95286f8",
+      "resolucion": {
+        "foto": "259x580",
+        "altoFrasco": 559
+      },
+      "transparencia": true,
+      "huecos": 0.06,
+      "asimetria": 0.02,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.13,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "maison-alhambra-salvo",
+      "nombre": "Maison Alhambra Salvo EDP 100 ml",
+      "archivo": "fotos/maison-alhambra-salvo.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 469 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "1435bec1269c6d8cc5354f9b844f5ce6515b449eba996b43952d032b07ce193e",
+      "resolucion": {
+        "foto": "217x488",
+        "altoFrasco": 469
+      },
+      "transparencia": true,
+      "huecos": 0.02,
+      "asimetria": 0,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "maison-alhambra-salvo-elixir",
+      "nombre": "Maison Alhambra Salvo Elixir 100 ml",
+      "archivo": "fotos/maison-alhambra-salvo-elixir.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 757 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "ac5ac926a19906a8e485c8ca25009d24fb6c0430be9e0046ebcb2faa20c798b4",
+      "resolucion": {
+        "foto": "352x780",
+        "altoFrasco": 757
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.12,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "maison-alhambra-inmortel",
+      "nombre": "Maison Alhambra Inmortel 100 ml",
+      "archivo": "fotos/maison-alhambra-inmortel.webp",
+      "formaActual": "cuadrado",
+      "motivos": [],
+      "avisos": [],
+      "sha256": "a095afd75077507e2debe62bbda0fc754dcfdb2cf58ca002b0ec1986dda815b0",
+      "resolucion": {
+        "foto": "384x921",
+        "altoFrasco": 883
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.12,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "verde"
+    },
+    {
+      "id": "rayhaan-italia",
+      "nombre": "Rayhaan Italia",
+      "archivo": "fotos/rayhaan-italia.webp",
+      "formaActual": "cuadrado",
+      "motivos": [],
+      "avisos": [],
+      "sha256": "2004eadebac90a104aef510f5b05b42d06a2f1f5887154f803b3974dca5e8478",
+      "resolucion": {
+        "foto": "810x1200",
+        "altoFrasco": 1152
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "verde"
+    },
+    {
+      "id": "rayhaan-aquatica",
+      "nombre": "Rayhaan Aquatica",
+      "archivo": "fotos/rayhaan-aquatica.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 348 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "14c84630478cba623c0e8b74b44b8dd81578ea3c1a021ff610491200a676a9ad",
+      "resolucion": {
+        "foto": "338x364",
+        "altoFrasco": 348
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "dumont-nitro-red",
+      "nombre": "Dumont Nitro Red",
+      "archivo": "fotos/dumont-nitro-red.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "La foto es la del Nitro Red Intensely (archivo idéntico a dumont-nitro-red-intensely; la etiqueta dice \"red intensely\"). Falta la foto del Nitro Red común.",
+        "archivo idéntico a dumont-nitro-red-intensely: al menos una de las dos fotos es de otro producto",
+        "pieza que sobresale a la derecha (entre el 76 y el 87 % del alto, 26 % del ancho)",
+        "silueta asimétrica (13 %)"
+      ],
+      "avisos": [],
+      "sha256": "d5387e8d7c482cfc1135183add704f8556377af7b966e9d11fdc4c4697e95eb9",
+      "resolucion": {
+        "foto": "823x1200",
+        "altoFrasco": 1153
+      },
+      "transparencia": true,
+      "huecos": 0.03,
+      "asimetria": 0.13,
+      "salientes": [
+        {
+          "lado": "derecha",
+          "desde": 0.76,
+          "hasta": 0.87,
+          "exceso": 0.26
+        }
+      ],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.22,
+      "sugerido": {
+        "forma": "cuadrado",
+        "recorteDer": 0.12
+      },
+      "duplicadoDe": [
+        "dumont-nitro-red-intensely"
+      ],
+      "semaforo": "rojo"
+    },
+    {
+      "id": "dumont-nitro-red-intensely",
+      "nombre": "Dumont Nitro Red Intensely",
+      "archivo": "fotos/dumont-nitro-red-intensely.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "archivo idéntico a dumont-nitro-red: al menos una de las dos fotos es de otro producto",
+        "pieza que sobresale a la derecha (entre el 76 y el 87 % del alto, 26 % del ancho)",
+        "silueta asimétrica (13 %)"
+      ],
+      "avisos": [],
+      "sha256": "d5387e8d7c482cfc1135183add704f8556377af7b966e9d11fdc4c4697e95eb9",
+      "resolucion": {
+        "foto": "823x1200",
+        "altoFrasco": 1153
+      },
+      "transparencia": true,
+      "huecos": 0.03,
+      "asimetria": 0.13,
+      "salientes": [
+        {
+          "lado": "derecha",
+          "desde": 0.76,
+          "hasta": 0.87,
+          "exceso": 0.26
+        }
+      ],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.22,
+      "sugerido": {
+        "forma": "cuadrado",
+        "recorteDer": 0.12
+      },
+      "duplicadoDe": [
+        "dumont-nitro-red"
+      ],
+      "semaforo": "rojo"
+    },
+    {
+      "id": "riiffs-momento",
+      "nombre": "Riiffs Momento 100 ml",
+      "archivo": "fotos/riiffs-momento.webp",
+      "formaActual": "redondo",
+      "motivos": [
+        "baja resolución: el frasco mide 469 px de alto (mínimo 800)",
+        "transparencias dentro del frasco (7 % del contorno)"
+      ],
+      "avisos": [],
+      "sha256": "26949e9ce6fc6275ed6ab57e7dd9e23a9d189dc74355ee62a57f93eee46ae40e",
+      "resolucion": {
+        "foto": "180x487",
+        "altoFrasco": 469
+      },
+      "transparencia": true,
+      "huecos": 0.07,
+      "asimetria": 0.03,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "redondo",
+      "formaDudosa": false,
+      "formaMotivo": "por el nombre de la línea",
+      "arcoBase": 0.19,
+      "sugerido": {
+        "forma": "redondo"
+      },
+      "semaforo": "amarillo"
+    },
+    {
+      "id": "stallion-33-uomo-intense",
+      "nombre": "Stallion 33 Uomo Intense",
+      "archivo": "fotos/stallion-33-uomo-intense.webp",
+      "formaActual": "cuadrado",
+      "motivos": [
+        "baja resolución: el frasco mide 437 px de alto (mínimo 800)"
+      ],
+      "avisos": [],
+      "sha256": "b653c1f711007929afc5c618ac39de1d9abb54efc33edf9f67caeb153fc89e8c",
+      "resolucion": {
+        "foto": "217x455",
+        "altoFrasco": 437
+      },
+      "transparencia": true,
+      "huecos": 0.01,
+      "asimetria": 0.01,
+      "salientes": [],
+      "puntaArriba": false,
+      "puntaAbajo": false,
+      "formaSugerida": "cuadrado",
+      "formaDudosa": false,
+      "formaMotivo": "se mantiene la del catálogo",
+      "arcoBase": 0.15,
+      "sugerido": {
+        "forma": "cuadrado"
+      },
+      "semaforo": "amarillo"
+    }
+  ]
+}

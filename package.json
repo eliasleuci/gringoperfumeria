@@ -1,0 +1,16 @@
+{
+  "name": "gringo-perfumeria",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Tienda de perfumes árabes con frascos 3D a partir de fotos reales. Sitio estático (HTML, CSS, JS y Three.js por CDN).",
+  "scripts": {
+    "dev": "npx --yes serve@14 -l 5173 .",
+    "auditar": "node tools/auditar-fotos.mjs",
+    "datos-iniciales": "node tools/generar-datos-iniciales.mjs",
+    "ajustes-fotos": "node tools/generar-ajustes-fotos.mjs"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5"
+  }
+}

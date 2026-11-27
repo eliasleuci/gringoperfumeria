@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gringo Perfumería | Perfumes árabes originales</title>
+<meta name="description" content="Perfumes árabes originales de Lattafa, Armaf, Afnan, Rasasi, Al Haramain y más. Envíos a todo el país.">
+<meta name="theme-color" content="#1C1511">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%231C1511%22/%3E%3Ctext x=%2232%22 y=%2245%22 font-family=%22Georgia,serif%22 font-size=%2238%22 text-anchor=%22middle%22 fill=%22%23D9B77A%22%3EG%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Instrument+Sans:wght@400..700&family=Reem+Kufi:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/estilos.css">
+<!-- Three.js desde CDN (versión fijada). Si algún día se instala con npm, cambiar estas rutas. -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#catalogo">Saltar al catálogo</a>
+
+<div class="announce" aria-live="off"><p id="announceText"></p></div>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap header-row">
+    <a class="logo" href="#top" aria-label="Gringo Perfumería, inicio"><b>Gringo<i>.</i></b><small>Perfumería</small></a>
+    <form class="search" role="search" id="searchForm">
+      <label class="sr-only" for="q">Buscar perfumes</label>
+      <input type="search" id="q" placeholder="¿Qué perfume buscás?" autocomplete="off">
+      <button type="submit" aria-label="Buscar"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    </form>
+    <button class="aroma-pill" id="aromaBtn" type="button" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3l1.7 5.1L19 10l-5.3 1.9L12 17l-1.7-5.1L5 10l5.3-1.9z"/><path d="M19 15.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg><span>Tu aroma</span></button>
+    <div class="header-icons">
+      <button class="icon-btn" id="favBtn" type="button" aria-pressed="false" aria-label="Ver favoritos"><svg class="ico" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20z"/></svg><span class="count" id="favCount" hidden>0</span></button>
+      <button class="icon-btn" id="bagBtn" type="button" aria-label="Abrir mi bolsa" aria-controls="bag"><svg class="ico" viewBox="0 0 24 24"><path d="M5 8.5h14l-1.1 11.5H6.1L5 8.5z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg><span class="count" id="bagCount" hidden>0</span></button>
+    </div>
+  </div>
+  <nav class="main-nav" aria-label="Secciones">
+    <div class="wrap">
+      <button type="button" data-nav="all">Todos los perfumes</button>
+      <button type="button" data-nav="Femenino">Mujer</button>
+      <button type="button" data-nav="Masculino">Hombre</button>
+      <button type="button" data-nav="Unisex">Unisex</button>
+      <button type="button" data-nav="new">Novedades</button>
+      <button type="button" data-nav="brands">Marcas</button>
+      <button type="button" data-nav="sale" class="sale">Ofertas</button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Estás en"><a href="#top">Inicio</a><span aria-hidden="true">›</span><span aria-current="page">Perfumes árabes</span></nav>
+
+    <section class="hero" id="hero" aria-roledescription="carrusel" aria-label="Destacados">
+      <div class="hero-ar" aria-hidden="true">عطور</div>
+      <div class="hero-copy" id="heroCopy"></div>
+      <div class="hero-stage" id="heroStage">
+        <canvas id="heroCanvas" aria-label="Frascos destacados girando en 3D. Tocá uno para ver el detalle." role="img"></canvas>
+        <div class="stage-fallback" id="heroFallback"></div>
+      </div>
+      <button class="hero-arrow prev" id="heroPrev" type="button" aria-label="Destacado anterior"><svg class="ico" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button class="hero-arrow next" id="heroNext" type="button" aria-label="Destacado siguiente"><svg class="ico" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+      <div class="hero-dots" id="heroDots" role="tablist" aria-label="Elegir destacado"></div>
+      <p class="hero-tip" aria-hidden="true">Tocá un frasco para verlo en 360°</p>
+    </section>
+
+    <section class="brands-strip" id="brands" aria-label="Marcas">
+      <div class="marquee-track" id="brandTrack"></div>
+    </section>
+
+    <section class="catalog" id="catalogo" aria-label="Catálogo de perfumes">
+      <aside class="filters" id="filters" aria-label="Filtros">
+        <div class="filters-head"><h2>Filtrar</h2><button class="icon-btn" type="button" data-close-filters aria-label="Cerrar filtros"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+        <div class="filters-body" id="filtersBody"></div>
+        <div class="filters-foot"><button class="btn-dark btn-block" type="button" data-close-filters id="filtersApply">Ver perfumes</button></div>
+      </aside>
+
+      <div class="results">
+        <div class="toolbar">
+          <button class="filter-toggle" id="filterToggle" type="button" aria-controls="filters"><svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtrar</button>
+          <p class="result-count" id="resultCount" aria-live="polite"></p>
+          <div class="chips" id="chips"></div>
+          <label class="sort"><span class="sr-only">Ordenar por</span>
+            <select id="sort">
+              <option value="featured">Destacados</option>
+              <option value="price-asc">Menor precio</option>
+              <option value="price-desc">Mayor precio</option>
+              <option value="new">Novedades</option>
+              <option value="az">Nombre, de la A a la Z</option>
+            </select>
+            <svg class="ico" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+          </label>
+        </div>
+        <div class="grid" id="grid"></div>
+        <div class="empty" id="empty" hidden>
+          <h3>No hay perfumes con esos filtros</h3>
+          <p>Probá sacar algún filtro o buscar por marca o por nota, por ejemplo “oud” o “vainilla”.</p>
+          <button class="btn-dark" type="button" id="emptyClear">Ver todos los perfumes</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="perks" aria-label="Por qué comprar en Gringo">
+      <!-- Los textos salen de los datos de la tienda (panel /admin o js/catalogo.js) -->
+      <div class="perk" id="perkShip"><svg class="ico" viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg><div><h3 id="perkShipTitle"></h3><p id="perkShipText"></p></div></div>
+      <div class="perk" id="perkOrig"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3 5 6v5.5c0 4.3 3 7.6 7 9.5 4-1.9 7-5.2 7-9.5V6z"/><path d="m9 12 2 2 4-4"/></svg><div><h3>Originales garantizados</h3><p id="perkOrigText"></p></div></div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="logo" href="#top"><b>Gringo<i>.</i></b><small>Perfumería</small></a>
+        <p class="foot-about" id="footAbout"></p>
+      </div>
+      <div>
+        <h4>Tienda</h4>
+        <ul>
+          <li><button type="button" data-nav="all">Todos los perfumes</button></li>
+          <li><button type="button" data-nav="Femenino">Mujer</button></li>
+          <li><button type="button" data-nav="Masculino">Hombre</button></li>
+          <li><button type="button" data-nav="Unisex">Unisex</button></li>
+          <li><button type="button" data-nav="sale">Ofertas</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul id="footContact"></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Gringo Perfumería</span>
+      <span>www.gringoperfumeria.com</span>
+      <div class="pays" id="footPays" aria-label="Medios de pago"></div>
+    </div>
+  </div>
+</footer>
+
+<!-- Bolsa -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="bag" aria-label="Mi bolsa" role="dialog" aria-modal="true">
+  <div class="drawer-head">
+    <h2>Mi bolsa</h2>
+    <button class="icon-btn" type="button" id="bagClose" aria-label="Cerrar mi bolsa"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div id="bagContent" style="display:flex;flex-direction:column;flex:1;min-height:0"></div>
+</aside>
+
+<!-- Producto -->
+<div class="modal" id="pModal" hidden role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card pm-card">
+    <button class="modal-close" type="button" data-close aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="pm-viewer" id="pmViewer">
+      <canvas id="pmCanvas" aria-label="Frasco en 3D. Arrastrá para girarlo." role="img"></canvas>
+      <div class="pm-fallback" id="pmFallback"></div>
+      <div class="pm-hint" id="pmHint"><svg class="ico" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></svg>Arrastrá para girar el frasco</div>
+    </div>
+    <div class="pm-info" id="pmInfo"></div>
+  </div>
+</div>
+
+<!-- Tu aroma -->
+<div class="modal" id="aModal" hidden role="dialog" aria-modal="true" aria-labelledby="aTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card aroma-card">
+    <button class="modal-close" type="button" data-close aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="aTitle">Encontrá tu aroma</h2>
+    <p>Elegí los estilos que te gustan y te mostramos los perfumes que coinciden.</p>
+    <h3>¿Qué tipo de perfume te gusta?</h3>
+    <div class="fam-grid" id="famGrid"></div>
+    <h3>¿Para quién es?</h3>
+    <div class="seg" id="genderSeg"></div>
+    <div class="aroma-foot">
+      <button class="link-btn" type="button" id="aromaReset">Borrar selección</button>
+      <button class="btn-dark" type="button" id="aromaApply">Ver perfumes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Datos del pedido (se envía por WhatsApp, sin pago online) -->
+<div class="modal" id="oModal" hidden role="dialog" aria-modal="true" aria-labelledby="oTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card order-card">
+    <button class="modal-close" type="button" data-close aria-label="Cerrar"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="oTitle">Tus datos</h2>
+    <p class="order-lead">Completá tus datos y te llevamos a WhatsApp con el pedido armado. El pago y el envío los coordinamos por ahí.</p>
+    <div class="order-sum" id="orderSum"></div>
+    <form id="orderForm" novalidate>
+      <div class="of-row">
+        <label class="of-field">Nombre<input name="nombre" autocomplete="given-name" required data-autofocus></label>
+        <label class="of-field">Apellido<input name="apellido" autocomplete="family-name" required></label>
+      </div>
+      <label class="of-field">Teléfono<input name="telefono" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ej: 351 123 4567" required pattern="[0-9 +\(\)\-]{8,}"></label>
+      <fieldset class="of-entrega">
+        <legend>Entrega</legend>
+        <label class="of-radio"><input type="radio" name="entrega" value="envio" checked><span>Envío a domicilio</span></label>
+        <label class="of-radio"><input type="radio" name="entrega" value="retiro"><span>Retiro en el local</span></label>
+      </fieldset>
+      <div id="ofDomicilio">
+        <div class="of-row of-row-addr">
+          <label class="of-field">Calle y número<input name="direccion" autocomplete="address-line1" required></label>
+          <label class="of-field">Piso / depto<input name="piso" autocomplete="address-line2" placeholder="Opcional"></label>
+        </div>
+        <div class="of-row of-row-3">
+          <label class="of-field">Localidad<input name="localidad" autocomplete="address-level2" required></label>
+          <label class="of-field">Provincia<input name="provincia" autocomplete="address-level1" required></label>
+          <label class="of-field">Código postal<input name="cp" autocomplete="postal-code" inputmode="numeric" required></label>
+        </div>
+      </div>
+      <fieldset class="of-entrega" id="ofPago">
+        <legend>¿Cómo querés pagar?</legend>
+      </fieldset>
+      <label class="of-field">Comentarios<textarea name="comentarios" rows="3" placeholder="Opcional: horario para recibir, referencias, etc."></textarea></label>
+      <p class="of-error" id="orderError" role="alert" hidden></p>
+      <button class="btn-wa" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.6-.4z"/></svg>Enviar pedido por WhatsApp</button>
+    </form>
+  </div>
+</div>
+
+<!-- Pedido enviado -->
+<div class="modal" id="dModal" hidden role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card done-card">
+    <div class="seal"><svg class="ico" viewBox="0 0 24 24" style="width:30px;height:30px"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+    <h2 id="dTitle">Ya casi está</h2>
+    <p id="dText">Se abrió WhatsApp con tu pedido. Tocá <strong>Enviar</strong> ahí para que nos llegue y seguimos por ese chat.</p>
+    <div class="done-actions">
+      <a class="btn-wa" id="dWa" href="#" target="_blank" rel="noopener">No se abrió WhatsApp</a>
+      <button class="link-btn" type="button" data-close>Seguir mirando</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><span id="toastMsg"></span><button type="button" id="toastAction" hidden></button></div>
+
+<button class="wa" id="waBtn" type="button" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2.2A9.8 9.8 0 0 0 3.6 17l-1.4 4.8 4.9-1.3A9.8 9.8 0 1 0 12 2.2zm0 17.8a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8 1c-.1.2-.3.2-.5.1a6.5 6.5 0 0 1-3.2-2.8c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.9 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.6-.4z"/></svg></button>
+
+<!-- config.js: conexión con Supabase. datos.js trae los datos (de Supabase o de catalogo.js)
+     y después carga la tienda (app.js, funciona sin 3D) y los frascos 3D (botellas3d.js). -->
+<script src="js/config.js"></script>
+<script src="js/datos.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "_ayuda": "Notas que la auditoría no puede detectar sola (foto de otro producto, edición equivocada, etc.). grave: true = semáforo rojo.",
+  "afnan-9pm": {
+    "grave": true,
+    "nota": "La foto es la del 9PM Night Out (archivo idéntico a afnan-9pm-night-out). Falta la foto del 9PM común."
+  },
+  "dumont-nitro-red": {
+    "grave": true,
+    "nota": "La foto es la del Nitro Red Intensely (archivo idéntico a dumont-nitro-red-intensely; la etiqueta dice \"red intensely\"). Falta la foto del Nitro Red común."
+  },
+  "armaf-odyssey-mandarin-sky": {
+    "grave": true,
+    "nota": "La foto muestra una edición limitada (\"Limited Edition\") en vez del Odyssey Mandarin Sky común."
+  }
+}
