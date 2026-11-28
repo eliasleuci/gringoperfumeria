@@ -19,13 +19,13 @@ const n = v => v == null || v === '' ? 'null' : String(Number(v));
 const arr = a => `array[${a.map(q).join(',')}]::text[]`;
 
 const cols = ['id', 'marca', 'nombre', 'ml', 'precio', 'precio_anterior', 'genero', 'familia', 'notas', 'foto', 'foto_atras', 'forma', 'profundidad', 'modelo', 'nuevo', 'orden',
-  'esquina', 'recorte_izq', 'recorte_der', 'recorte_arriba', 'recorte_abajo', 'simetria', 'color_costado', 'textura_costado', 'foto_estado', 'foto_nota'];
+  'esquina', 'recorte_izq', 'recorte_der', 'recorte_arriba', 'recorte_abajo', 'simetria', 'color_costado', 'textura_costado', 'foto_estado', 'foto_nota', 'moneda'];
 const fila = (p, i) => [
   q(p.id), q(p.marca), q(p.nombre), n(p.ml), p.precio || 0, p.precioAnterior || 0,
   q(p.genero ?? null), q(p.familia ?? null), j(p.notas ?? null), q(p.foto || ''), q(p.fotoAtras || ''),
   q(p.forma || 'cuadrado'), n(p.profundidad), q(p.modelo || ''), p.nuevo ? 'true' : 'false', (i + 1) * 10,
   n(p.esquina), p.recorteIzq || 0, p.recorteDer || 0, p.recorteArriba || 0, p.recorteAbajo || 0,
-  q(p.simetria || null), q(p.colorCostado || null), q(p.texturaCostado || null), q(p.fotoEstado || null), q(p.fotoNota || '')
+  q(p.simetria || null), q(p.colorCostado || null), q(p.texturaCostado || null), q(p.fotoEstado || null), q(p.fotoNota || ''), q(p.moneda === 'USD' ? 'USD' : 'ARS')
 ];
 
 let out = `-- =====================================================================

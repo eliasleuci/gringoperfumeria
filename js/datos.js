@@ -2594,9 +2594,12 @@ const toProduct = r => {
     id:r.id, marca:r.marca, nombre:r.nombre, ml:r.ml, precio:r.precio, precioAnterior:r.precio_anterior,
     genero:r.genero,
     familia:r.familia || (fb ? fb.familia : null),
-    notas:r.notas || (fb ? fb.notas : null),
+    // notas de la base; si les faltan los acordes (barras de colores), se toman del respaldo
+    notas:(r.notas && Object.keys(r.notas).length)
+      ? ((!r.notas.acordes || !r.notas.acordes.length) && fb && fb.notas && fb.notas.acordes ? {...r.notas, acordes:fb.notas.acordes} : r.notas)
+      : (fb ? fb.notas : null),
     foto:r.foto, fotoAtras:r.foto_atras, forma:r.forma,
-    profundidad:r.profundidad, modelo:r.modelo, nuevo:r.nuevo, agotado:r.agotado,
+    profundidad:r.profundidad, modelo:r.modelo, nuevo:r.nuevo, agotado:r.agotado, moneda:r.moneda,
     // ajustes del 3D (supabase/4-ajustes-3d.sql); si la base todavía no tiene las columnas llegan undefined
     esquina:r.esquina, recorteIzq:r.recorte_izq, recorteDer:r.recorte_der, recorteArriba:r.recorte_arriba, recorteAbajo:r.recorte_abajo,
     simetria:r.simetria, colorCostado:r.color_costado, texturaCostado:r.textura_costado, fotoEstado:r.foto_estado, fotoNota:r.foto_nota

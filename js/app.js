@@ -17,7 +17,10 @@ const txt = k => String(TIENDA[k]||'').trim();   // textos de envíos y garantí
 /* ---------- Utilidades ---------- */
 const $ = (s,r=document)=>r.querySelector(s);
 const $$ = (s,r=document)=>[...r.querySelectorAll(s)];
-const money = n => '$ ' + Math.round(n).toLocaleString('es-AR');
+// moneda: 'ARS' (pesos, por defecto) o 'USD' (dólares, se elige por producto en el panel)
+const money = (n,cur) => (cur==='USD'?'US$ ':'$ ') + Math.round(n).toLocaleString('es-AR');
+// suma de importes en dos monedas: "$ 100.000 + US$ 230"
+const montos = (ars,usd) => [ars||!usd?money(ars):'', usd?money(usd,'USD'):''].filter(Boolean).join(' + ');
 const norm = s => String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -53,7 +56,7 @@ function autoBottle(p){
 /* ---------- Catálogo normalizado ---------- */
 const PRODUCTS = (window.CATALOGO||[]).map(r=>({
   id:String(r.id), brand:r.marca||'', name:r.nombre||'', ml:r.ml||null,
-  price:Number(r.precio)||0, old:Number(r.precioAnterior)||0,
+  price:Number(r.precio)||0, old:Number(r.precioAnterior)||0, cur:r.moneda==='USD'?'USD':'ARS',
   gender:r.genero||null, family:r.familia||null,
   notes:r.notas ? [r.notas.salida||[], r.notas.corazon||[], r.notas.fondo||[]] : null,
   accords:(r.notas && r.notas.acordes) ? r.notas.acordes : (r.acordes || null),
@@ -168,8 +171,33 @@ function svgBottle(p){
   };
   return `<svg viewBox="0 0 100 140" aria-hidden="true"><ellipse cx="50" cy="131" rx="32" ry="4" fill="#000" opacity=".08"/><g fill="${b.glass}" fill-opacity="${op}">${shapes[b.body]||shapes.facet8}</g>${b.dark?'':`<rect x="35" y="86" width="30" height="13" rx="1.5" fill="#16110e" opacity=".85"/>`}<rect x="41" y="43" width="18" height="9" rx="1.5" fill="${cap}"/><rect x="37" y="14" width="26" height="30" rx="6" fill="${cap}"/></svg>`;
 }
-const staticImg = (p,lazy=true) => p.foto ? `<img src="${esc(p.foto)}" alt="" ${lazy?'loading="lazy"':''} decoding="async">` : svgBottle(p);
-const priceHTML = p => p.price>0 ? `<span class="price">${money(p.price)}</span>${p.old>p.price?`<s>${money(p.old)}</s>`:''}` : '<span class="price price-tbd">Precio a confirmar</span>';
+// Fotos subidas desde el panel (URL de Supabase): llevan data-limpiar para quitarles el fondo liso al mostrarlas
+const fotoAttrs = src => /^https?:/.test(src) ? ' crossorigin="anonymous" data-limpiar' : '';
+const staticImg = (p,lazy=true) => p.foto ? `<img src="${esc(p.foto)}" alt="" ${lazy?'loading="lazy"':''} decoding="async"${fotoAttrs(p.foto)}>` : svgBottle(p);
+
+/* Las fotos que el dueño subió antes con fondo blanco se ven con un recuadro. Al cargar, se les quita
+   el fondo con la misma función que usa el panel (js/silueta.js) y se reemplazan por la versión limpia.
+   Cada foto se procesa una sola vez; si ya trae transparencia queda como está. */
+const fotosLimpias=new Map();
+let silueta=null;
+function limpiarFoto(img){
+  const src=img.getAttribute('src');
+  if(!fotosLimpias.has(src)) fotosLimpias.set(src,(async()=>{
+    silueta = silueta || import(new URL('js/silueta.js', location.href).href);
+    const {quitarFondo,hasTransparency}=await silueta;
+    const k=Math.min(1,900/Math.max(img.naturalWidth,img.naturalHeight)), w=Math.max(1,Math.round(img.naturalWidth*k)), h=Math.max(1,Math.round(img.naturalHeight*k));
+    const c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(img,0,0,w,h);
+    const d=x.getImageData(0,0,w,h).data;
+    if(hasTransparency(d)) return null;              // ya viene sin fondo
+    const r=quitarFondo(d,w,h); if(!r) return null;
+    const o=document.createElement('canvas'); o.width=r.w; o.height=r.h; o.getContext('2d').putImageData(new ImageData(r.data,r.w,r.h),0,0);
+    const blob=await new Promise(res=>o.toBlob(res,'image/png'));
+    return blob?URL.createObjectURL(blob):null;
+  })().catch(()=>null));
+  fotosLimpias.get(src).then(url=>{ if(url && img.getAttribute('src')===src){ img.dataset.limpio='1'; img.src=url; } });
+}
+document.addEventListener('load',e=>{ const t=e.target; if(t.tagName==='IMG' && t.hasAttribute('data-limpiar') && !t.dataset.limpio) limpiarFoto(t); },true);
+const priceHTML = p => p.price>0 ? `<span class="price">${money(p.price,p.cur)}</span>${p.old>p.price?`<s>${money(p.old,p.cur)}</s>`:''}` : '<span class="price price-tbd">Precio a confirmar</span>';
 const metaText = p => [p.ml?`${p.ml} ml`:null, p.gender?p.gender.toLowerCase():null].filter(Boolean).join(', ');
 
 /* ---------- Estado ---------- */
@@ -193,6 +221,7 @@ function matches(p){
   if(state.genders.size && !state.genders.has(p.gender)) return false;
   if(state.families.size && !state.families.has(p.family)) return false;
   if(state.sizes.size && !SIZE_BUCKETS.some(s=>state.sizes.has(s.k)&&s.test(p.ml))) return false;
+  if((state.min!=null||state.max!=null) && p.cur==='USD') return false;
   if(state.min!=null && p.price<state.min) return false;
   if(state.max!=null && p.price>state.max) return false;
   if(state.onlyFav && !favs.has(p.id)) return false;
@@ -333,10 +362,11 @@ function toggleFav(id, btn){
 function renderFavCount(){ const c=$('#favCount'); c.textContent=favs.size; c.hidden=!favs.size; }
 
 /* ---------- Bolsa ---------- */
+// totales en pesos (sub, disc, total; los usa el envío gratis) y aparte en dólares (usd)
 function bagTotals(){
-  const sub = bag.reduce((a,i)=>a+byId[i.id].price*i.qty,0);
-  const disc = promo ? Math.round(sub*promo.pct) : 0;
-  return {sub,disc,total:sub-disc,count:bag.reduce((a,i)=>a+i.qty,0)};
+  const by={ARS:0,USD:0}; bag.forEach(i=>{ const p=byId[i.id]; by[p.cur]+=p.price*i.qty; });
+  const pct=promo?promo.pct:0, d=c=>Math.round(by[c]*pct);
+  return {sub:by.ARS, disc:d('ARS'), total:by.ARS-d('ARS'), usd:{sub:by.USD, disc:d('USD'), total:by.USD-d('USD')}, count:bag.reduce((a,i)=>a+i.qty,0)};
 }
 function addToBag(id,qty=1,btn){
   if(!byId[id] || byId[id].soldOut) return;
@@ -347,12 +377,12 @@ function addToBag(id,qty=1,btn){
 }
 function saveBag(){ store.set('gringo-bag',bag); store.set('gringo-promo',promo); }
 function thumbHTML(p){
-  if(p.foto) return `<img src="${esc(p.foto)}" alt="">`;
+  if(p.foto) return `<img src="${esc(p.foto)}" alt=""${fotoAttrs(p.foto)}>`;
   const url = window.Gringo3D && window.Gringo3D.thumb(p.id);
   return url ? `<img src="${url}" alt="">` : svgBottle(p);
 }
 function renderBag(bump){
-  const {sub,disc,total,count}=bagTotals();
+  const {sub,disc,total,usd,count}=bagTotals();
   const bc=$('#bagCount'); bc.textContent=count; bc.hidden=!count;
   if(bump && !reduceMotion){ bc.classList.remove('bump'); void bc.offsetWidth; bc.classList.add('bump'); }
   const box=$('#bagContent');
@@ -369,7 +399,7 @@ function renderBag(bump){
     <ul class="bag-list">${bag.map(i=>{const p=byId[i.id];return `<li class="bag-item" data-id="${p.id}">
       <div class="thumb">${thumbHTML(p)}</div>
       <div><p class="brand">${esc(p.brand)}</p><p class="bi-name">${esc(p.name)}</p><p class="bi-meta">${p.ml?`Tamaño: ${p.ml} ml`:'&nbsp;'}</p>
-        <div class="bi-row"><div class="stepper"><button type="button" data-dec aria-label="Restar uno">−</button><span aria-live="polite">${i.qty}</span><button type="button" data-inc aria-label="Sumar uno">+</button></div><span class="bi-price">${p.price>0?money(p.price*i.qty):'A confirmar'}</span></div></div>
+        <div class="bi-row"><div class="stepper"><button type="button" data-dec aria-label="Restar uno">−</button><span aria-live="polite">${i.qty}</span><button type="button" data-inc aria-label="Sumar uno">+</button></div><span class="bi-price">${p.price>0?money(p.price*i.qty,p.cur):'A confirmar'}</span></div></div>
       <button class="bi-remove" type="button" data-remove aria-label="Quitar ${esc(p.name)} de la bolsa">${ICON.trash}</button></li>`;}).join('')}</ul>
     <div class="summary">
       ${code&&code.codigo?`<details ${promo?'open':''}><summary>${ICON.tag}Aplicar código de descuento${ICON.down}</summary>
@@ -377,13 +407,13 @@ function renderBag(bump){
         <p class="promo-msg ${promo?'ok':''}" id="promoMsg">${promo?`Código ${esc(promo.code)} aplicado: ${Math.round(promo.pct*100)}% de descuento.`:'Si tenés un código de descuento, ingresalo acá.'}</p>
       </details>`:''}
       <dl class="lines">
-        <div><dt>Subtotal</dt><dd>${money(sub)}</dd></div>
-        ${disc?`<div class="disc"><dt>Descuento (${esc(promo.code)})</dt><dd>−${money(disc)}</dd></div>`:''}
+        <div><dt>Subtotal</dt><dd>${montos(sub,usd.sub)}</dd></div>
+        ${disc||usd.disc?`<div class="disc"><dt>Descuento (${esc(promo.code)})</dt><dd>−${montos(disc,usd.disc)}</dd></div>`:''}
         <div><dt>Envío</dt><dd>${missing?'Se coordina por WhatsApp':'Gratis'}</dd></div>
-        <div class="total"><dt>Total del pedido</dt><dd>${money(total)}</dd></div>
+        <div class="total"><dt>Total del pedido</dt><dd>${montos(total,usd.total)}</dd></div>
       </dl>
       <button class="btn-checkout" type="button" id="checkout">Completar pedido</button>
-      <p class="tax-note">${hasTbd?'Hay perfumes con precio a confirmar.':`Precio sin impuestos nacionales: ${money(total/IVA)}`}</p>
+      <p class="tax-note">${hasTbd?'Hay perfumes con precio a confirmar.':usd.total?'Los precios en US$ se abonan en dólares o al cambio del día: se coordina por WhatsApp.':`Precio sin impuestos nacionales: ${money(total/IVA)}`}</p>
     </div>`;
   const pf=$('#promoForm');
   if(pf) pf.onsubmit=e=>{
@@ -402,11 +432,11 @@ function renderBag(bump){
 const orderForm = $('#orderForm');
 function itemLine(i){ const p=byId[i.id]; return `${i.qty} x ${p.brand} ${p.name}${p.ml?` ${p.ml} ml`:''}`; }
 function openOrder(){
-  const {sub,disc,total}=bagTotals();
+  const {sub,disc,total,usd}=bagTotals();
   const hasTbd = bag.some(i=>byId[i.id].price<=0);
-  $('#orderSum').innerHTML=`<ul>${bag.map(i=>{const p=byId[i.id];return `<li><span>${esc(itemLine(i))}</span><span>${p.price>0?money(p.price*i.qty):'A confirmar'}</span></li>`;}).join('')}</ul>
-    ${disc?`<p><span>Descuento (${esc(promo.code)})</span><span>−${money(disc)}</span></p>`:''}
-    <p class="os-total"><span>Total${hasTbd?' (sin los precios a confirmar)':''}</span><span>${money(total)}</span></p>`;
+  $('#orderSum').innerHTML=`<ul>${bag.map(i=>{const p=byId[i.id];return `<li><span>${esc(itemLine(i))}</span><span>${p.price>0?money(p.price*i.qty,p.cur):'A confirmar'}</span></li>`;}).join('')}</ul>
+    ${disc||usd.disc?`<p><span>Descuento (${esc(promo.code)})</span><span>−${montos(disc,usd.disc)}</span></p>`:''}
+    <p class="os-total"><span>Total${hasTbd?' (sin los precios a confirmar)':''}</span><span>${montos(total,usd.total)}</span></p>`;
   // recordamos los datos de la última compra para no volver a escribirlos
   const saved=store.get('gringo-cliente',{});
   [...orderForm.elements].forEach(el=>{ if(!el.name || el.name==='comentarios') return; if(el.type==='radio'){ if(saved[el.name]!=null) el.checked = el.value===saved[el.name]; } else if(saved[el.name]!=null) el.value=saved[el.name]; });
@@ -428,13 +458,13 @@ function orderCode(){
   return 'GP-'+[...r].map(n=>A[n%A.length]).join('');
 }
 function orderMessage(d,code){
-  const {sub,disc,total}=bagTotals();
+  const {sub,disc,total,usd}=bagTotals();
   const hasTbd = bag.some(i=>byId[i.id].price<=0);
   const L=[`¡Hola! Quiero hacer este pedido (${code}):`,''];
-  bag.forEach(i=>{ const p=byId[i.id]; L.push(`• ${itemLine(i)}: ${p.price>0?money(p.price*i.qty):'precio a confirmar'}`); });
+  bag.forEach(i=>{ const p=byId[i.id]; L.push(`• ${itemLine(i)}: ${p.price>0?money(p.price*i.qty,p.cur):'precio a confirmar'}`); });
   L.push('');
-  if(disc){ L.push(`Subtotal: ${money(sub)}`); L.push(`Descuento (${promo.code}): −${money(disc)}`); }
-  L.push(`*Total: ${money(total)}*${hasTbd?' (faltan los precios a confirmar)':''}`);
+  if(disc||usd.disc){ L.push(`Subtotal: ${montos(sub,usd.sub)}`); L.push(`Descuento (${promo.code}): −${montos(disc,usd.disc)}`); }
+  L.push(`*Total: ${montos(total,usd.total)}*${hasTbd?' (faltan los precios a confirmar)':''}`);
   L.push('', '*Mis datos*', `Nombre: ${d.nombre} ${d.apellido}`, `Teléfono: ${d.telefono}`);
   if(d.entrega==='retiro') L.push('Entrega: retiro en el local');
   else {
@@ -465,7 +495,7 @@ orderForm.onsubmit=e=>{
     codigo:code, nombre:d.nombre, apellido:d.apellido, telefono:d.telefono, entrega:d.entrega,
     direccion:d.direccion||'', piso:d.piso||'', localidad:d.localidad||'', provincia:d.provincia||'', cp:d.cp||'',
     pago:d.pago||'', comentarios:(d.comentarios||'').slice(0,1000),
-    items:bag.map(i=>{ const p=byId[i.id]; return {id:p.id, marca:p.brand, nombre:p.name, ml:p.ml, cantidad:i.qty, precio:p.price}; }),
+    items:bag.map(i=>{ const p=byId[i.id]; return {id:p.id, marca:p.brand, nombre:p.name, ml:p.ml, cantidad:i.qty, precio:p.price, moneda:p.cur}; }),
     subtotal:sub, descuento:disc, total
   });
   const {comentarios,...keep}=d; store.set('gringo-cliente',{...store.get('gringo-cliente',{}),...keep});
@@ -486,34 +516,64 @@ $('#bagContent').addEventListener('click',e=>{
 });
 
 let bagReturn=null;
+/* ---------- Historial: "atrás" cierra la ventana abierta ----------
+   Cada ventana (ficha del perfume, bolsa, filtros del celular, pedido…) suma un paso al historial
+   del navegador. Así, el botón o gesto de "atrás" del celular la cierra en vez de salir de la página.
+   La ficha además pone #p=<id> en la dirección, para poder compartir el link de un perfume. */
+const capasAbiertas=()=>[
+  ...$$('.modal').filter(m=>!m.hidden && !m.dataset.cerrando).map(m=>m.id),
+  ...($('#bag').classList.contains('open')?['bag']:[]),
+  ...($('#filters').classList.contains('open')?['filters']:[])
+];
+function historialAbrir(capa,url){
+  const st={capa}, u=url||location.pathname+location.search;
+  // si ya hay una ventana en el historial (p. ej. de la ficha a la bolsa) se reemplaza: un solo "atrás" vuelve a la página
+  if(history.state && history.state.capa) history.replaceState(st,'',u); else history.pushState(st,'',u);
+}
+function historialCerrar(){
+  // se espera un instante: si enseguida se abre otra ventana (de la bolsa al pedido), ocupa este mismo paso
+  setTimeout(()=>{ if(!capasAbiertas().length && history.state && history.state.capa) history.back(); },0);
+}
+function cerrarCapa(c){ if(c==='bag') closeBag(true); else if(c==='filters') closeFilters(true); else closeModal(c,true); }
+addEventListener('popstate',e=>{ const quiere=e.state && e.state.capa; capasAbiertas().forEach(c=>{ if(c!==quiere) cerrarCapa(c); }); });
+
 function openBag(){
   // si hay una ficha u otra ventana abierta se cierra: la bolsa se ve sola
-  $$('.modal').filter(m=>!m.hidden).forEach(m=>closeModal(m.id));
+  $$('.modal').filter(m=>!m.hidden).forEach(m=>closeModal(m.id,true));
   bagReturn=document.activeElement;
   $('#bag').classList.add('open'); $('#scrim').classList.add('on'); document.body.classList.add('lock');
+  historialAbrir('bag');
   setTimeout(()=>$('#bagClose').focus(),50);
 }
-function closeBag(){
+function closeBag(sinHistorial){
+  if(!$('#bag').classList.contains('open')) return;
   $('#bag').classList.remove('open'); $('#scrim').classList.remove('on'); document.body.classList.remove('lock');
   if(bagReturn && bagReturn.focus) bagReturn.focus();
+  if(sinHistorial!==true) historialCerrar();
 }
-function openFilters(){ $('#filters').classList.add('open'); $('#scrim').classList.add('on'); document.body.classList.add('lock'); }
-function closeFilters(){ $('#filters').classList.remove('open'); if(!$('#bag').classList.contains('open')){ $('#scrim').classList.remove('on'); document.body.classList.remove('lock'); } }
+function openFilters(){ $('#filters').classList.add('open'); $('#scrim').classList.add('on'); document.body.classList.add('lock'); historialAbrir('filters'); }
+function closeFilters(sinHistorial){
+  if(!$('#filters').classList.contains('open')) return;
+  $('#filters').classList.remove('open'); if(!$('#bag').classList.contains('open')){ $('#scrim').classList.remove('on'); document.body.classList.remove('lock'); }
+  if(sinHistorial!==true) historialCerrar();
+}
 
 /* ---------- Modales ---------- */
 const modalReturn={};
-function openModal(id){
+function openModal(id,url){
   const m=$('#'+id); modalReturn[id]=document.activeElement;
-  m.hidden=false; document.body.classList.add('lock');
+  m.dataset.cerrando=''; m.hidden=false; document.body.classList.add('lock');
+  historialAbrir(id,url);
   requestAnimationFrame(()=>requestAnimationFrame(()=>m.classList.add('open')));
   setTimeout(()=>{ const f=m.querySelector('[data-autofocus]') || m.querySelector('.modal-close, [data-close].btn-dark, .btn-wa'); f&&f.focus(); },60);
 }
-function closeModal(id){
-  const m=$('#'+id); if(m.hidden) return;
-  m.classList.remove('open');
+function closeModal(id,sinHistorial){
+  const m=$('#'+id); if(m.hidden || m.dataset.cerrando) return;
+  m.dataset.cerrando='1'; m.classList.remove('open');
   if(id==='pModal' && window.Gringo3D) window.Gringo3D.closeViewer();
-  setTimeout(()=>{ m.hidden=true; if(!$$('.modal').some(x=>!x.hidden) && !$('#bag').classList.contains('open')) document.body.classList.remove('lock'); },reduceMotion?0:300);
+  setTimeout(()=>{ if(!m.dataset.cerrando) return; m.dataset.cerrando=''; m.hidden=true; if(!$$('.modal').some(x=>!x.hidden) && !$('#bag').classList.contains('open')) document.body.classList.remove('lock'); },reduceMotion?0:300);
   const r=modalReturn[id]; if(r && r.focus) r.focus();
+  if(sinHistorial!==true) historialCerrar();
 }
 $$('.modal').forEach(m=>m.addEventListener('click',e=>{ if(e.target.closest('[data-close]')) closeModal(m.id); }));
 
@@ -570,7 +630,7 @@ function openProduct(id){
     <h2 class="pm-title" id="pmTitle">${esc(p.name)}</h2>
     ${metaBits.length?`<p class="pm-meta">${esc(metaBits.join(', ').replace(/^./,c=>c.toUpperCase()))}.</p>`:''}
     <div class="pm-price">${priceHTML(p)}</div>
-    ${p.price>0?`<p class="tax">Precio sin impuestos nacionales: ${money(p.price/IVA)}</p>`:''}
+    ${p.price>0?(p.cur==='USD'?'<p class="tax">Precio en dólares estadounidenses.</p>':`<p class="tax">Precio sin impuestos nacionales: ${money(p.price/IVA)}</p>`):''}
     ${p.family&&FAMILIES[p.family]?`<p class="pm-desc">${FAMILIES[p.family].long}</p>`:''}
     ${accordsHTML}
     ${notesHTML}
@@ -588,7 +648,7 @@ function openProduct(id){
   $('#pmDec').onclick=()=>{qty=Math.max(1,qty-1);q.textContent=qty;};
   $('#pmAdd').onclick=e=>{ addToBag(id,qty,e.currentTarget); };
   $('#pmFav').onclick=e=>toggleFav(id,e.currentTarget);
-  openModal('pModal');
+  openModal('pModal', `#p=${encodeURIComponent(id)}`);
   if(window.Gringo3D) window.Gringo3D.openViewer(id);
 }
 
@@ -787,4 +847,13 @@ if(!HAS_NEW) $('.main-nav [data-nav="new"]').hidden=true;
 if(!HAS_SALE) $$('[data-nav="sale"]').forEach(b=>(b.closest('li')||b).hidden=true);
 if(!HERO_SLIDES.length) $('#hero').hidden=true;
 renderFilters(); renderBrands(); renderHero(); heroAuto(); update(); renderFavCount(); renderBag(); renderPerks(); renderStoreInfo(); measureHeader();
+
+// Link directo a un perfume (…/#p=lattafa-khamrah, p. ej. compartido por WhatsApp): se abre la tienda con
+// la ficha encima, así "atrás" muestra la tienda en vez de salir de la página.
+(()=>{
+  const m=location.hash.match(/^#p=([^&]+)/); if(!m) return;
+  const id=decodeURIComponent(m[1]);
+  history.replaceState(null,'',location.pathname+location.search);
+  if(byId[id]) openProduct(id);
+})();
 })();

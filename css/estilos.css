@@ -49,6 +49,9 @@ input,select,textarea{font:inherit;color:inherit}
 .logo b{font-family:var(--serif);font-weight:500;font-size:36px;letter-spacing:-.01em}
 .logo b i{font-style:normal;color:var(--saffron)}
 .logo small{font-size:9.5px;letter-spacing:.42em;text-transform:uppercase;color:var(--muted);margin-top:5px;padding-left:2px}
+/* logo del cliente (img/logo-negro.png y img/logo-blanco.png para fondos oscuros) */
+.logo img{display:block;height:58px;width:auto;align-self:flex-start;object-fit:contain}
+.foot-grid .logo img{height:72px}
 .search{position:relative;max-width:720px;width:100%;justify-self:center}
 .search input{width:100%;height:46px;border:1px solid #E2DED8;background:#F4F3F1;border-radius:10px;padding:0 48px 0 18px;font-size:14.5px;outline:none;transition:border-color .15s,background .15s}
 .search input::placeholder{color:#8f8780}
@@ -446,6 +449,7 @@ input,select,textarea{font:inherit;color:inherit}
   .aroma-pill{justify-content:center}
   .header-row:has(.aroma-pill[hidden]) .search{grid-column:1/-1}
   .logo b{font-size:30px}
+  .logo img{height:46px}
   .main-nav .wrap{justify-content:flex-start;gap:28px}
   .hero{grid-template-columns:1fr;grid-template-rows:auto 300px;height:auto}
   .hero-copy{padding:44px 28px 0}

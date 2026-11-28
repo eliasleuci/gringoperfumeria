@@ -5,6 +5,7 @@
    la base: solo los usuarios de la tabla "admins" pueden modificar.
    ===================================================================== */
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
+import { quitarFondo } from '../js/silueta.js';
 
 const CFG = window.GRINGO_CONFIG || {};
 const BUCKET = 'fotos';
@@ -61,7 +62,7 @@ function explain(e){
   if(/row-level security|permission|Sin permiso/i.test(m)) return 'tu usuario no tiene permiso.';
   if(/JWT expired|invalid JWT/i.test(m)) return 'la sesión venció. Volvé a ingresar.';
   if(/check constraint/i.test(m)) return 'algún dato no tiene el formato correcto.';
-  if(/column .*(recorte_|simetria|esquina|costado|foto_estado|foto_nota).* (does not exist|not find)/i.test(m)) return 'a la base le faltan las columnas del ajuste 3D: corré supabase/4-ajustes-3d.sql en Supabase.';
+  if(/column .*(recorte_|simetria|esquina|costado|foto_estado|foto_nota|moneda).* (does not exist|not find)/i.test(m)) return 'a la base le faltan las columnas del ajuste 3D: corré supabase/4-ajustes-3d.sql y supabase/9-moneda.sql en Supabase.';
   if(/Payload too large|exceeded the maximum/i.test(m)) return 'el archivo es demasiado grande (máximo 20 MB).';
   return m;
 }
@@ -361,7 +362,7 @@ function prodRow(p){
   return `<div class="prod${p.visible?'':' is-hidden'}" data-id="${esc(p.id)}">
     <div class="thumb">${p.foto?`<img src="${esc(imgSrc(p.foto))}" alt="" loading="lazy">`:`<span>${esc(p.marca.charAt(0))}</span>`}</div>
     <div class="p-info"><small>${esc(p.marca)}${p.ml?` · ${p.ml} ml`:''}</small><strong>${esc(p.nombre)}</strong>${tags?`<div class="p-tags">${tags}</div>`:''}</div>
-    <label class="p-price input-pre"><span>$</span><input class="input${p.precio?'':' zero'}" inputmode="numeric" data-price value="${fmtNum(p.precio)}" placeholder="A confirmar" aria-label="Precio de ${esc(prodLabel(p))}"></label>
+    <label class="p-price input-pre"><span>${p.moneda==="USD"?"US$":"$"}</span><input class="input${p.precio?'':' zero'}" inputmode="numeric" data-price value="${fmtNum(p.precio)}" placeholder="A confirmar" aria-label="Precio de ${esc(prodLabel(p))}"></label>
     <div class="p-toggles">
       <label class="switch" title="Hay stock"><input type="checkbox" data-stock${p.agotado?'':' checked'}><i></i><span>Stock</span></label>
       <label class="switch" title="Se ve en la tienda"><input type="checkbox" data-visible${p.visible?' checked':''}><i></i><span>Visible</span></label>
@@ -455,8 +456,14 @@ async function prepareImage(file){
   try{ src=await createImageBitmap(file); }
   catch(_){ src=await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=()=>rej(new Error('No se pudo abrir la imagen. Probá con JPG o PNG.')); i.src=URL.createObjectURL(file); }); }
   const w=src.width, h=src.height, k=Math.min(1,1400/Math.max(w,h));
-  const c=document.createElement('canvas'); c.width=Math.round(w*k); c.height=Math.round(h*k);
-  c.getContext('2d').drawImage(src,0,0,c.width,c.height);
+  let c=document.createElement('canvas'); c.width=Math.round(w*k); c.height=Math.round(h*k);
+  const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(src,0,0,c.width,c.height);
+  // se quita el fondo liso (blanco, gris…) y se recorta al frasco: así se ve igual que las demás
+  // fotos en la tienda y en el banner, sin recuadro blanco
+  try{
+    const r=quitarFondo(x.getImageData(0,0,c.width,c.height).data, c.width, c.height);
+    if(r){ c=document.createElement('canvas'); c.width=r.w; c.height=r.h; c.getContext('2d').putImageData(new ImageData(r.data,r.w,r.h),0,0); }
+  }catch(e){ console.warn('No se pudo quitar el fondo; se sube la foto como está.', e); }
   let blob=await new Promise(r=>c.toBlob(r,'image/webp',.9));
   if(!blob || blob.type!=='image/webp') blob=await new Promise(r=>c.toBlob(r,'image/png'));
   return blob;
@@ -566,9 +573,13 @@ function openEditor(id){
       </div>
 
       <div class="group"><h3>Precio</h3>
+        <div class="field">Moneda
+          <div class="seg">${[['ARS','Pesos ($)'],['USD','Dólares (US$)']].map(([k,l])=>`<label><input type="radio" name="moneda" value="${k}"${(p.moneda||'ARS')===k?' checked':''}><span>${l}</span></label>`).join('')}</div>
+          <span class="hint">En la tienda se muestra “US$” para que el cliente vea que el precio es en dólares.</span>
+        </div>
         <div class="grid2">
-          <label class="field">Precio<div class="input-pre"><span>$</span><input class="input" name="precio" inputmode="numeric" value="${fmtNum(p.precio)}" placeholder="A confirmar"></div><span class="hint">Vacío = “Precio a confirmar”.</span></label>
-          <label class="field">Precio anterior<div class="input-pre"><span>$</span><input class="input" name="precio_anterior" inputmode="numeric" value="${fmtNum(p.precio_anterior)}" placeholder="Sin oferta"></div><span class="hint">Se muestra tachado. Tiene que ser mayor al precio.</span></label>
+          <label class="field">Precio<div class="input-pre"><span data-sim>${p.moneda==='USD'?'US$':'$'}</span><input class="input" name="precio" inputmode="numeric" value="${fmtNum(p.precio)}" placeholder="A confirmar"></div><span class="hint">Vacío = “Precio a confirmar”.</span></label>
+          <label class="field">Precio anterior<div class="input-pre"><span data-sim>${p.moneda==='USD'?'US$':'$'}</span><input class="input" name="precio_anterior" inputmode="numeric" value="${fmtNum(p.precio_anterior)}" placeholder="Sin oferta"></div><span class="hint">Se muestra tachado. Tiene que ser mayor al precio.</span></label>
         </div>
       </div>
 
@@ -629,6 +640,7 @@ function openEditor(id){
   f.profAuto.onchange=()=>{ $('#profRow').hidden=f.profAuto.checked; };
   f.profundidad.oninput=()=>{ $('#profRow output').textContent=(+f.profundidad.value).toFixed(2); };
   bindAjuste3d(f);
+  f.querySelectorAll("[name=moneda]").forEach(r=>r.onchange=()=>{ f.querySelectorAll("[data-sim]").forEach(s=>s.textContent=f.moneda.value==="USD"?"US$":"$"); });
 
   // Fotos
   const setFile=(key,url)=>{
@@ -681,7 +693,7 @@ function openEditor(id){
     };
     const ml=parseNum(f.ml.value);
     const row={
-      marca, nombre, ml:ml||null, precio, precio_anterior:precioAnt,
+      marca, nombre, ml:ml||null, precio, precio_anterior:precioAnt, moneda:f.moneda.value==='USD'?'USD':'ARS',
       genero:f.genero.value||null, familia:f.familia.value||null,
       notas:(n.salida.length||n.corazon.length||n.fondo.length||n.acordes.length)?n:null,
       foto:p.foto||'', foto_atras:p.foto_atras||'', modelo:p.modelo||'',

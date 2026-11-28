@@ -85,6 +85,11 @@ alter table public.productos add constraint productos_foto_estado_valido check (
 alter table public.productos drop constraint if exists productos_foto_nota_largo;
 alter table public.productos add constraint productos_foto_nota_largo check (char_length(foto_nota) <= 300);
 
+-- Moneda del precio (mismo contenido que 9-moneda.sql)
+alter table public.productos add column if not exists moneda text not null default 'ARS';
+alter table public.productos drop constraint if exists productos_moneda_valida;
+alter table public.productos add constraint productos_moneda_valida check (moneda in ('ARS','USD'));
+
 -- Ajuste de precios en bloque (por inflación, por ejemplo). Redondea al múltiplo indicado.
 create or replace function public.ajustar_precios(ids text[], porcentaje numeric, redondeo int default 100)
 returns int language plpgsql security invoker set search_path = public as $$

@@ -28,7 +28,7 @@
 
 window.CATALOGO = [
   // --- Xerjoff / Moschino ---
-  {id:'xerjoff-erba-pura', familia:'Fresco y cítrico', notas:{"acordes":["frutal","cítrico","almizclado","dulce","ámbar"],"salida":["Naranja siciliana","Bergamota de Calabria","Limón siciliano"],"corazon":["Frutas mediterráneas"],"fondo":["Almizcle blanco","Vainilla de Madagascar","Ámbar"]}, marca:'Xerjoff', nombre:'Erba Pura', ml:null, precio:0, genero:'Unisex', foto:'fotos/xerjoff-erba-pura.webp', forma:'redondo', recorteArriba:0.03}, // el cliente lo pasó en USD (230 USD)
+  {id:'xerjoff-erba-pura', familia:'Fresco y cítrico', notas:{"acordes":["frutal","cítrico","almizclado","dulce","ámbar"],"salida":["Naranja siciliana","Bergamota de Calabria","Limón siciliano"],"corazon":["Frutas mediterráneas"],"fondo":["Almizcle blanco","Vainilla de Madagascar","Ámbar"]}, marca:'Xerjoff', nombre:'Erba Pura', ml:null, precio:0, genero:'Unisex', foto:'fotos/xerjoff-erba-pura.webp', forma:'redondo', recorteArriba:0.03, moneda:'USD'}, // el cliente lo pasó en USD (230 USD)
   {id:'moschino-toy-boy', familia:'Amaderado y oud', notas:{"acordes":["rosas","fresco especiado","amaderado","floral","almizclado","cálido especiado"],"salida":["Pimienta rosa","Pera","Nuez moscada de Indonesia","Elemí","Bergamota"],"corazon":["Rosa","Clavo de olor","Magnolia","Flor de lino"],"fondo":["Cashmeran","Vetiver de Haití","Sándalo","Ámbar","Sylkolide"]}, marca:'Moschino', nombre:'Toy Boy EDP', ml:100, precio:0, genero:'Masculino', foto:'fotos/moschino-toy-boy.webp'},
 
   // --- Armaf ---
