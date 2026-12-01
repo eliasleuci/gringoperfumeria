@@ -523,7 +523,7 @@ async function init(){
 
   /* ---------- Banner ---------- */
   const heroCanvas=document.getElementById('heroCanvas'), heroStage=document.getElementById('heroStage');
-  const hero={renderer:makeRenderer(heroCanvas),scene:new THREE.Scene(),camera:new THREE.PerspectiveCamera(30,1,.1,80),slots:[],bottles:new Map(),visible:true,w:0,h:0,hoverId:null};
+  const hero={intro:true,renderer:makeRenderer(heroCanvas),scene:new THREE.Scene(),camera:new THREE.PerspectiveCamera(30,1,.1,80),slots:[],bottles:new Map(),visible:true,w:0,h:0,hoverId:null};
   hero.renderer.setClearColor(STAGE,1);
   studio(hero.scene,hero.renderer,{env:.5,key:2.6,keyColor:0xffe0b5,rim:3.2,rimColor:0xffb36b,fill:.35});
   {
@@ -545,7 +545,7 @@ async function init(){
     hero.slots.push({x,z,sc,cur:null,next:null,phase:'idle',t:0,delay:0,angle:Math.random()*PI});
   });
   const heroBottle=id=>{ if(!hero.bottles.has(id)) hero.bottles.set(id,makeBottle(G.byId[id])); return hero.bottles.get(id); };
-  function placeHero(s,f){ const b=s.cur; if(!b) return; b.position.set(s.x,0,s.z); b.userData.slotScale=s.sc; b.scale.setScalar(b.userData.baseScale*s.sc*Math.max(.0001,f)); }
+  function placeHero(s,f,dy=0){ const b=s.cur; if(!b) return; b.position.set(s.x,dy,s.z); b.userData.slotScale=s.sc; b.scale.setScalar(b.userData.baseScale*s.sc*Math.max(.0001,f)); }
   function setHeroSlide(ids,instant){
     hero.slots.forEach((s,i)=>{
       const id=ids[i];
@@ -556,7 +556,7 @@ async function init(){
       else { s.phase='out'; s.t=0; }
     });
   }
-  const easeIn=t=>t*t*t, easeOutBack=t=>{ const c1=1.5,c3=c1+1; return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2); };
+  const easeOutCubic=t=>1-Math.pow(1-t,3), easeIn=t=>t*t*t, easeOutBack=t=>{ const c1=1.5,c3=c1+1; return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2); };
   function resizeHero(){
     const r=heroStage.getBoundingClientRect(); const w=Math.round(r.width), h=Math.round(r.height);
     if(!w||!h||(w===hero.w&&h===hero.h)) return;
@@ -616,10 +616,16 @@ async function init(){
           if(s.t>=1){ if(s.cur) hero.scene.remove(s.cur); s.cur=s.next; s.next=null; if(s.cur){ hero.scene.add(s.cur); s.phase='wait'; s.desde=performance.now(); placeHero(s,0); } else s.phase='idle'; s.t=0; }
         }
       } else if(s.phase==='wait'){
-        if(juntos && s.cur && s.cur.userData.ready){ s.phase='in'; s.t=0; placeHero(s,0); }
+        // en la entrada (al cargar la página) arrancan de a uno: primero el del centro
+        if(juntos && s.cur && s.cur.userData.ready){ s.phase='in'; s.t=hero.intro?-[.14,0,.28][i]||0:0; placeHero(s,hero.intro?1:0,hero.intro?.5:0); }
         else placeHero(s,0);
       } else if(s.phase==='in'){
-        s.t+=dt/.75; placeHero(s,reduce?1:easeOutBack(Math.min(1,s.t))); if(s.t>=1){ s.phase='idle'; placeHero(s,1); }
+        if(hero.intro){
+          // entrada elegante: la escena aparece con un fundido (CSS) y cada frasco baja suave hasta asentarse en su pedestal
+          s.t+=dt/1.4; const f=reduce?1:easeOutCubic(Math.min(1,Math.max(0,s.t)));
+          placeHero(s,.97+.03*f,(1-f)*.5*s.sc);
+        } else { s.t+=dt/.75; placeHero(s,reduce?1:easeOutBack(Math.min(1,s.t))); }
+        if(s.t>=1){ s.phase='idle'; placeHero(s,1); }
       }
       // en el banner los frascos quedan quietos y de frente (pedido del cliente): es la vista más fiel a la foto
       if(s.cur) s.cur.userData.spin.rotation.y=0;
@@ -627,6 +633,7 @@ async function init(){
     hero.renderer.render(hero.scene,hero.camera);
     // primera vez que hay frascos a la vista: recién ahí se desvanecen las fotos fijas del banner
     if(!hero.listo && hero.slots.some(s=>s.cur && (s.phase==='in'||s.phase==='idle'))){ hero.listo=true; G.heroReady && G.heroReady(); }
+    if(hero.intro && hero.listo && hero.slots.every(s=>s.phase==='idle'||s.phase==='wait'&&!s.cur)) hero.intro=false;
   }
   const ray=new THREE.Raycaster(), ndc=new THREE.Vector2();
   function pick(e){

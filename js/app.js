@@ -843,6 +843,8 @@ window.Gringo = {
 };
 
 /* ---------- Inicio ---------- */
+// el banner espera al 3D (clase espera-3d, puesta en index.html); con fotos fijas o sin banner no hay nada que esperar
+if(FOTOS_FIJAS || !HERO_SLIDES.length) document.documentElement.classList.remove('espera-3d');
 if(!HAS_FAMILIES) $('#aromaBtn').hidden=true;
 if(!HAS_NEW) $('.main-nav [data-nav="new"]').hidden=true;
 if(!HAS_SALE) $$('[data-nav="sale"]').forEach(b=>(b.closest('li')||b).hidden=true);

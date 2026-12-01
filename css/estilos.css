@@ -105,6 +105,10 @@ input,select,textarea{font:inherit;color:inherit}
 /* con 3D, las fotos fijas quedan encima hasta que los frascos del banner están listos y se desvanecen cuando aparecen */
 .stage-fallback{transition:opacity .5s ease}
 .has-3d.hero-listo .stage-fallback{opacity:0;pointer-events:none}
+/* entrada del banner con 3D: escenario vacío y después la escena completa con un fundido suave */
+.hero-stage canvas{transition:opacity 1.1s cubic-bezier(.4,0,.2,1)}
+.espera-3d body:not(.hero-listo) .stage-fallback{opacity:0}
+.espera-3d body:not(.hero-listo) .hero-stage canvas{opacity:0}
 .stage-fallback button{display:contents}
 .stage-fallback button img,.stage-fallback button svg{cursor:pointer}
 /* con 3D: cada foto parada sobre su pedestal, del mismo tamaño que el frasco 3D (lo calcula botellas3d.js) */
