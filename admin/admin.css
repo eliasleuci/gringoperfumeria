@@ -329,3 +329,7 @@ iframe[id^="nl-"] {
 .logo img{display:block;height:54px;width:auto;align-self:flex-start;object-fit:contain}
 .logo img + small{margin-top:10px}
 .side .logo img{height:46px}
+
+/* aviso: la base de Supabase quedó atrás de esta versión del panel (revisarBase en admin.js) */
+.aviso-base{position:fixed;z-index:60;left:50%;top:16px;transform:translateX(-50%);width:min(640px,calc(100% - 32px));background:#8E2430;color:#fff;border-radius:12px;padding:14px 18px;font-size:14px;line-height:1.45;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.aviso-base code{background:rgba(255,255,255,.16);padding:1px 6px;border-radius:5px;font-size:13px}

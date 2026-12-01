@@ -204,3 +204,7 @@ Para probar el 3D con fotos: poné una foto en `fotos/`, cargá su ruta en el ca
 Diagnóstico del 3D: abrí `http://localhost:5173/?debug3d`, abrí un perfume y en la consola `__setAngle(Math.PI/2)` fija el ángulo del visor (`__setAngle(null)` vuelve a girar). Revisá siempre varios ángulos (0°, 45°, 90°, 135°, 180°, 270°): los problemas aparecen al girar, no de frente.
 
 Panel: `http://localhost:5173/admin/`. Necesita `js/config.js` completo y un usuario en la tabla `admins`.
+
+## Cambios en la base (regla)
+
+Cualquier columna, regla o permiso nuevo va en `supabase/actualizar-base.sql` (idempotente, sin tocar datos) y también en `1-esquema.sql`. Al hacerlo, subir el número de `version_base()` en los dos archivos y `VERSION_BASE` en `admin/admin.js`: el panel avisa al dueño si su base quedó atrás. Al entregar, recordarle correr `actualizar-base.sql`.

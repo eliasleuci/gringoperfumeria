@@ -62,7 +62,7 @@ function explain(e){
   if(/row-level security|permission|Sin permiso/i.test(m)) return 'tu usuario no tiene permiso.';
   if(/JWT expired|invalid JWT/i.test(m)) return 'la sesión venció. Volvé a ingresar.';
   if(/check constraint/i.test(m)) return 'algún dato no tiene el formato correcto.';
-  if(/column .*(recorte_|simetria|esquina|costado|foto_estado|foto_nota|moneda|foto_izq|foto_der).* (does not exist|not find)/i.test(m)) return 'a la base le faltan las columnas del ajuste 3D: corré supabase/4-ajustes-3d.sql, 9-moneda.sql y 10-fotos-costados.sql en Supabase.';
+  if(/column .*(recorte_|simetria|esquina|costado|foto_estado|foto_nota|moneda|foto_izq|foto_der).* (does not exist|not find)|find the .(recorte_|simetria|esquina|costado|foto_estado|foto_nota|moneda|foto_izq|foto_der)w*. column/i.test(m)) return 'la base está desactualizada: corré supabase/actualizar-base.sql en Supabase (SQL Editor) y volvé a guardar.';
   if(/Payload too large|exceeded the maximum/i.test(m)) return 'el archivo es demasiado grande (máximo 20 MB).';
   return m;
 }
@@ -117,7 +117,20 @@ async function enter(u){
     return;
   }
   user=u; $('#userEmail').textContent=u.email;
-  show('shell'); route(); startPolling();
+  show('shell'); route(); startPolling(); revisarBase();
+}
+
+/* La página se actualiza sola con cada publicación, pero la base de Supabase no: si a la base le falta algo
+   que esta versión necesita (columnas, reglas), se avisa arriba antes de que falle al guardar. */
+const VERSION_BASE = 1;   // = version_base() de supabase/actualizar-base.sql
+async function revisarBase(){
+  const { data, error } = await sb.rpc('version_base');
+  if(!error && data >= VERSION_BASE) return;
+  if(error && !/version_base|function|404|PGRST202/i.test(`${error.code} ${error.message}`)) return;   // otro problema (red): no molestar
+  if($('#avisoBase')) return;
+  const d=document.createElement('div'); d.id='avisoBase'; d.className='aviso-base'; d.setAttribute('role','alert');
+  d.innerHTML=`<b>La base de datos está desactualizada.</b> Corré <code>supabase/actualizar-base.sql</code> en Supabase → SQL Editor (no toca tus datos ni ajustes) y recargá el panel. Hasta entonces, algunos cambios pueden no guardarse.`;
+  document.body.append(d);
 }
 
 $('#loginForm').onsubmit = async e=>{
@@ -707,6 +720,8 @@ function openEditor(id){
       orden:parseInt(f.orden.value,10)||0,
       ...leerAjuste3d(f)
     };
+    // si la base todavía no tiene las columnas de los costados (falta 10-fotos-costados.sql) y no se usan, no se mandan
+    if(!p.foto_izq && !p.foto_der && !state.productos.some(x=>'foto_izq' in x)){ delete row.foto_izq; delete row.foto_der; }
     await busy($('#edSave'), async()=>{
       const q = isNew ? sb.from('productos').insert({id:newId, ...row}).select().single()
                       : sb.from('productos').update(row).eq('id',p.id).select().single();

@@ -36,7 +36,9 @@ npm run datos-iniciales  # regenera supabase/2-datos-iniciales.sql desde js/cata
    1. `1-esquema.sql`: crea las tablas, los permisos y el lugar para las fotos.
    2. `2-datos-iniciales.sql`: carga los 87 perfumes (con sus fotos y ajustes del 3D), el banner y los datos que hoy están en `js/catalogo.js`.
 
-   Si la base ya estaba creada con una versión anterior, corré también `4-ajustes-3d.sql` y `5-permisos.sql` (este último habilita el acceso a las tablas desde la web; sin él aparece "permission denied for table"). Los dos se pueden repetir sin problema.
+   3. `actualizar-base.sql`: deja la estructura al día (columnas, reglas y permisos).
+
+   **Después de cada actualización de la página** (o cuando el panel muestre "La base de datos está desactualizada"), corré `supabase/actualizar-base.sql`. Se puede correr siempre: solo agrega lo que falta y no toca datos, precios, pedidos ni los ajustes 3D del calibrador. Los archivos numerados 4 a 11 quedan como historial. **No corras `6-ajustes-fotos.sql`** si ya calibraste perfumes: pisa esos ajustes.
 3. Creá el usuario del dueño: **Authentication → Users → Add user → Create new user**. Cargá su email y una contraseña y tildá *Auto Confirm User*.
 4. Abrí `supabase/3-admin.sql`, cambiá `EMAIL_DEL_DUEÑO@ejemplo.com` por ese email y corrélo. Sin este paso el usuario puede ingresar, pero el panel no lo deja editar.
 5. En **Authentication → Sign In / Providers**, desactivá *Allow new users to sign up*. Así nadie más puede crearse una cuenta. Igual, solo los usuarios de la tabla `admins` pueden editar.

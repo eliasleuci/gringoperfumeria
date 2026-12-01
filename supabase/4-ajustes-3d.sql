@@ -20,8 +20,8 @@ alter table public.productos drop constraint if exists productos_esquina_rango;
 alter table public.productos add constraint productos_esquina_rango check (esquina is null or esquina between 0.6 and 1.5);
 alter table public.productos drop constraint if exists productos_recortes_rango;
 alter table public.productos add constraint productos_recortes_rango check (
-  recorte_izq between 0 and 0.4 and recorte_der between 0 and 0.4 and
-  recorte_arriba between 0 and 0.15 and recorte_abajo between 0 and 0.15);
+  recorte_izq between 0 and 0.4::real and recorte_der between 0 and 0.4::real and
+  recorte_arriba between 0 and 0.15::real and recorte_abajo between 0 and 0.15::real);
 alter table public.productos drop constraint if exists productos_simetria_valida;
 alter table public.productos add constraint productos_simetria_valida check (simetria is null or simetria in ('no','auto','izquierda','derecha'));
 alter table public.productos drop constraint if exists productos_color_costado_hex;
