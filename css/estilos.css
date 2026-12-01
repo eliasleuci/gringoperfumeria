@@ -107,6 +107,9 @@ input,select,textarea{font:inherit;color:inherit}
 .has-3d.hero-listo .stage-fallback{opacity:0;pointer-events:none}
 .stage-fallback button{display:contents}
 .stage-fallback button img,.stage-fallback button svg{cursor:pointer}
+/* con 3D: cada foto parada sobre su pedestal, del mismo tamaño que el frasco 3D (lo calcula botellas3d.js) */
+.stage-fallback.alineada{display:block;padding:0}
+.stage-fallback.alineada img,.stage-fallback.alineada button:nth-child(2) img{position:absolute;max-width:none;max-height:none}
 .hero-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);display:grid;place-items:center;transition:background .2s}
 .hero-arrow:hover{background:#fff}
 .hero-arrow .ico{width:18px;height:18px}

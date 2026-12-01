@@ -564,11 +564,46 @@ async function init(){
     const a=w/h, cam=hero.camera; cam.aspect=a;
     const dist=Math.max(6.9,2.6/(Math.tan(THREE.MathUtils.degToRad(cam.fov/2))*a));
     cam.position.set(0,1.6,dist); cam.lookAt(0,.98,0); cam.updateProjectionMatrix();
+    hero.alinear=true;
   }
+  /* Las fotos fijas del banner (mientras cargan los 3D) se ubican exactamente donde va a quedar cada frasco:
+     parado sobre su pedestal y con su misma altura. Así, al aparecer el 3D, no hay salto de tamaño ni de lugar. */
+  const heroFallback=document.getElementById('heroFallback');
+  const cajaFoto=new WeakMap();   // img -> caja del frasco dentro de la foto (sin el margen transparente)
+  function cajaDe(img){
+    if(cajaFoto.has(img)) return cajaFoto.get(img);
+    const nw=img.naturalWidth, nh=img.naturalHeight; let caja={x0:0,y0:0,x1:nw,y1:nh,nw,nh};
+    try{
+      const s=Math.min(1,180/Math.max(nw,nh)), cw=Math.max(1,Math.round(nw*s)), ch=Math.max(1,Math.round(nh*s));
+      const c=document.createElement('canvas'); c.width=cw; c.height=ch; const x=c.getContext('2d',{willReadFrequently:true}); x.drawImage(img,0,0,cw,ch);
+      const d=x.getImageData(0,0,cw,ch).data; let x0=cw,y0=ch,x1=-1,y1=-1;
+      for(let y=0;y<ch;y++) for(let xx=0;xx<cw;xx++) if(d[(y*cw+xx)*4+3]>128){ if(xx<x0)x0=xx; if(xx>x1)x1=xx; if(y<y0)y0=y; if(y>y1)y1=y; }
+      if(x1>=0) caja={x0:x0/s,y0:y0/s,x1:(x1+1)/s,y1:(y1+1)/s,nw,nh};
+    }catch(e){ /* sin permiso para leer la foto: se usa la imagen entera */ }
+    cajaFoto.set(img,caja); return caja;
+  }
+  function alinearHero(){
+    hero.alinear=false; if(!hero.w) return;
+    const imgs=[...heroFallback.querySelectorAll('img')]; if(!imgs.length) return;
+    hero.camera.updateMatrixWorld();
+    const px=v=>({x:(v.x+1)/2*hero.w, y:(1-v.y)/2*hero.h});
+    let todas=true;
+    imgs.forEach((img,i)=>{
+      const s=hero.slots[i]; if(!s) return;
+      if(!(img.complete && img.naturalWidth)){ todas=false; img.addEventListener('load',()=>{ hero.alinear=true; },{once:true}); return; }
+      const c=cajaDe(img), bw=c.x1-c.x0, bh=c.y1-c.y0;
+      const pie=px(new THREE.Vector3(s.x,0,s.z).project(hero.camera)), cima=px(new THREE.Vector3(s.x,2*s.sc,s.z).project(hero.camera));
+      const k=(pie.y-cima.y)/bh;
+      Object.assign(img.style,{left:(pie.x-(c.x0+bw/2)*k)+'px', top:(cima.y-c.y0*k)+'px', width:(c.nw*k)+'px', height:(c.nh*k)+'px'});
+    });
+    heroFallback.classList.add('alineada');
+  }
+  new MutationObserver(()=>{ hero.alinear=true; }).observe(heroFallback,{childList:true,subtree:true});
   let heroLast=performance.now();
   function renderHero(now){
     const dt=Math.min(.1,(now-heroLast)/1000); heroLast=now;
     resizeHero(); if(!hero.w) return;
+    if(hero.alinear) alinearHero();
     // los frascos de la diapositiva aparecen JUNTOS cuando están todos listos (o a los 2,5 s, por si una foto falla):
     // así no van apareciendo de a uno al recargar
     const esp=hero.slots.filter(s=>s.phase==='wait'&&s.cur);
