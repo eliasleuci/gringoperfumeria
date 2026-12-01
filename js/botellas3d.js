@@ -552,7 +552,7 @@ async function init(){
       if(!id){ if(s.cur){ s.next=null; s.phase='out'; s.t=0; s.delay=i*.09; } return; }
       if(s.cur && s.cur.userData.id===id && (s.phase==='idle'||s.phase==='wait')) return;
       s.next=heroBottle(id); s.delay=i*.09;
-      if(instant||!s.cur||reduce){ if(s.cur) hero.scene.remove(s.cur); s.cur=s.next; s.next=null; hero.scene.add(s.cur); s.phase='wait'; s.t=0; placeHero(s,0); }
+      if(instant||!s.cur||reduce){ if(s.cur) hero.scene.remove(s.cur); s.cur=s.next; s.next=null; hero.scene.add(s.cur); s.phase='wait'; s.desde=performance.now(); s.t=0; placeHero(s,0); }
       else { s.phase='out'; s.t=0; }
     });
   }
@@ -569,15 +569,19 @@ async function init(){
   function renderHero(now){
     const dt=Math.min(.1,(now-heroLast)/1000); heroLast=now;
     resizeHero(); if(!hero.w) return;
+    // los frascos de la diapositiva aparecen JUNTOS cuando están todos listos (o a los 2,5 s, por si una foto falla):
+    // así no van apareciendo de a uno al recargar
+    const esp=hero.slots.filter(s=>s.phase==='wait'&&s.cur);
+    const juntos=esp.length>0 && (esp.every(s=>s.cur.userData.ready) || esp.some(s=>now-(s.desde||0)>2500));
     hero.slots.forEach((s,i)=>{
       if(s.phase==='out'){
         if(s.delay>0) s.delay-=dt;
         else {
           s.t+=dt/.32; placeHero(s,1-easeIn(Math.min(1,s.t)));
-          if(s.t>=1){ if(s.cur) hero.scene.remove(s.cur); s.cur=s.next; s.next=null; if(s.cur){ hero.scene.add(s.cur); s.phase='wait'; placeHero(s,0); } else s.phase='idle'; s.t=0; }
+          if(s.t>=1){ if(s.cur) hero.scene.remove(s.cur); s.cur=s.next; s.next=null; if(s.cur){ hero.scene.add(s.cur); s.phase='wait'; s.desde=performance.now(); placeHero(s,0); } else s.phase='idle'; s.t=0; }
         }
       } else if(s.phase==='wait'){
-        if(s.cur && s.cur.userData.ready){ s.phase='in'; s.t=0; placeHero(s,0); }
+        if(juntos && s.cur && s.cur.userData.ready){ s.phase='in'; s.t=0; placeHero(s,0); }
         else placeHero(s,0);
       } else if(s.phase==='in'){
         s.t+=dt/.75; placeHero(s,reduce?1:easeOutBack(Math.min(1,s.t))); if(s.t>=1){ s.phase='idle'; placeHero(s,1); }
@@ -586,6 +590,8 @@ async function init(){
       if(s.cur) s.cur.userData.spin.rotation.y=0;
     });
     hero.renderer.render(hero.scene,hero.camera);
+    // primera vez que hay frascos a la vista: recién ahí se desvanecen las fotos fijas del banner
+    if(!hero.listo && hero.slots.some(s=>s.cur && (s.phase==='in'||s.phase==='idle'))){ hero.listo=true; G.heroReady && G.heroReady(); }
   }
   const ray=new THREE.Raycaster(), ndc=new THREE.Vector2();
   function pick(e){

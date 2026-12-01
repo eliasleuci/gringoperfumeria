@@ -102,7 +102,9 @@ input,select,textarea{font:inherit;color:inherit}
 .stage-fallback svg,.stage-fallback img{width:22%;max-width:150px;height:auto;max-height:80%;object-fit:contain}
 .stage-fallback :nth-child(2){width:27%;max-width:180px}
 .stage-fallback button:nth-child(2) img,.stage-fallback button:nth-child(2) svg{width:27%;max-width:180px}
-.has-3d .stage-fallback{display:none}
+/* con 3D, las fotos fijas quedan encima hasta que los frascos del banner están listos y se desvanecen cuando aparecen */
+.stage-fallback{transition:opacity .5s ease}
+.has-3d.hero-listo .stage-fallback{opacity:0;pointer-events:none}
 .stage-fallback button{display:contents}
 .stage-fallback button img,.stage-fallback button svg{cursor:pointer}
 .hero-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--ink);display:grid;place-items:center;transition:background .2s}

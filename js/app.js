@@ -690,7 +690,7 @@ function goHero(i){
   if(window.Gringo3D) window.Gringo3D.setHeroSlide(HERO_SLIDES[heroIndex].perfumes);
 }
 let heroTimer=null, heroPaused=false;
-function heroAuto(){ clearInterval(heroTimer); if(reduceMotion||HERO_SLIDES.length<2) return; heroTimer=setInterval(()=>{ if(!heroPaused && !document.hidden) goHero(heroIndex+1); },7000); }
+function heroAuto(){ clearInterval(heroTimer); if(reduceMotion||HERO_SLIDES.length<2) return; heroTimer=setInterval(()=>{ const cargando3D=document.body.classList.contains('has-3d') && !document.body.classList.contains('hero-listo'); if(!heroPaused && !document.hidden && !cargando3D) goHero(heroIndex+1); },7000); }
 $('#heroPrev').onclick=()=>{goHero(heroIndex-1);heroAuto();};
 $('#heroNext').onclick=()=>{goHero(heroIndex+1);heroAuto();};
 $('#heroDots').onclick=e=>{const d=e.target.closest('[data-dot]'); if(d){goHero(+d.dataset.dot);heroAuto();}};
@@ -833,6 +833,7 @@ window.Gringo = {
   openProduct,
   viewerReady(id){ if(id===currentProduct) $('#pmViewer').classList.add('ready'); },
   viewerInteracted(){ $('#pmHint').classList.add('gone'); },
+  heroReady(){ document.body.classList.add('hero-listo'); },
   on3DReady(){
     document.body.classList.add('has-3d');
     window.Gringo3D.refresh();
