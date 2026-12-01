@@ -62,7 +62,7 @@ function explain(e){
   if(/row-level security|permission|Sin permiso/i.test(m)) return 'tu usuario no tiene permiso.';
   if(/JWT expired|invalid JWT/i.test(m)) return 'la sesión venció. Volvé a ingresar.';
   if(/check constraint/i.test(m)) return 'algún dato no tiene el formato correcto.';
-  if(/column .*(recorte_|simetria|esquina|costado|foto_estado|foto_nota|moneda).* (does not exist|not find)/i.test(m)) return 'a la base le faltan las columnas del ajuste 3D: corré supabase/4-ajustes-3d.sql y supabase/9-moneda.sql en Supabase.';
+  if(/column .*(recorte_|simetria|esquina|costado|foto_estado|foto_nota|moneda|foto_izq|foto_der).* (does not exist|not find)/i.test(m)) return 'a la base le faltan las columnas del ajuste 3D: corré supabase/4-ajustes-3d.sql, 9-moneda.sql y 10-fotos-costados.sql en Supabase.';
   if(/Payload too large|exceeded the maximum/i.test(m)) return 'el archivo es demasiado grande (máximo 20 MB).';
   return m;
 }
@@ -487,7 +487,7 @@ const AJ3D = [
 ];
 function ajuste3dHTML(p){
   const v=k=>p[k]??0, est=p.foto_estado||'';
-  return `<details class="aj3d"${(p.recorte_izq||p.recorte_der||p.recorte_arriba||p.recorte_abajo||(p.simetria&&p.simetria!=='no')||p.esquina||p.color_costado||p.textura_costado==='color'||p.foto_estado)?' open':''}>
+  return `<details class="aj3d"${(p.recorte_izq||p.recorte_der||p.recorte_arriba||p.recorte_abajo||(p.simetria&&p.simetria!=='no')||p.esquina||p.color_costado||(p.textura_costado&&p.textura_costado!=='foto')||p.foto_estado)?' open':''}>
     <summary>Ajuste del 3D <span class="hint">(opcional; más cómodo en el calibrador)</span></summary>
     <div class="aj3d-body">
       ${p.id?`<a class="btn btn-sm" style="justify-self:start" href="../calibrar.html#id=${encodeURIComponent(p.id)}" target="_blank" rel="noopener">Abrir en el calibrador (vista en vivo)</a>`:''}
@@ -503,9 +503,9 @@ function ajuste3dHTML(p){
         <select class="select" name="simetria">${[['no','No (usar la silueta tal cual)'],['auto','Automática (la mitad más prolija)'],['izquierda','Copiar la mitad izquierda'],['derecha','Copiar la mitad derecha']].map(([k,l])=>`<option value="${k}"${(p.simetria||'no')===k?' selected':''}>${l}</option>`).join('')}</select>
         <span class="hint">Usa una mitad de la silueta espejada. Sirve cuando un lado tiene un medallón, una sombra o un corte.</span></label>
       <div class="field">Costados
-        <div class="seg">${[['foto','Con la foto'],['color','Color liso']].map(([k,l])=>`<label><input type="radio" name="textura_costado" value="${k}"${(p.textura_costado||'foto')===k?' checked':''}><span>${l}</span></label>`).join('')}</div>
+        <div class="seg">${[['foto','Con la foto'],['color','Color liso'],['lado','Cara lateral de la foto']].map(([k,l])=>`<label><input type="radio" name="textura_costado" value="${k}"${(p.textura_costado||'foto')===k?' checked':''}><span>${l}</span></label>`).join('')}</div>
         <label class="check" style="font-weight:500;margin-top:6px"><input type="checkbox" name="colorFijo"${p.color_costado?' checked':''}>Forzar un color <input type="color" name="color_costado" value="${p.color_costado||'#888888'}"${p.color_costado?'':' disabled'}></label>
-        <span class="hint">“Con la foto” continúa el material del frasco en los costados. “Color liso” o un color fijo sirven si la foto tiene reflejos fuertes en los bordes.</span>
+        <span class="hint">“Con la foto” continúa el material del frasco en los costados. “Color liso” o un color fijo sirven si la foto tiene reflejos fuertes en los bordes. “Cara lateral de la foto” es para fotos de 3/4: el costado que se ve, marcado con el recorte de ese lado, se usa como costado sin cortarlo del frente.</span>
       </div>
       <div class="grid2">
         <label class="field">Estado de la foto
@@ -544,7 +544,7 @@ function openEditor(id){
   const isNew=!id;
   const orig = isNew ? null : state.productos.find(p=>p.id===id);
   if(!isNew && !orig) return;
-  const p = isNew ? {id:'',marca:state.prodMarca||'',nombre:'',ml:100,precio:0,precio_anterior:0,genero:null,familia:null,notas:null,foto:'',foto_atras:'',forma:'cuadrado',profundidad:null,modelo:'',nuevo:true,agotado:false,visible:true,orden:nextOrden()} : {...orig};
+  const p = isNew ? {id:'',marca:state.prodMarca||'',nombre:'',ml:100,precio:0,precio_anterior:0,genero:null,familia:null,notas:null,foto:'',foto_atras:'',foto_izq:'',foto_der:'',forma:'cuadrado',profundidad:null,modelo:'',nuevo:true,agotado:false,visible:true,orden:nextOrden()} : {...orig};
   const uploaded=new Set();   // archivos subidos en esta edición (si se cancela, se borran)
   const replaced=new Set();   // archivos guardados que se reemplazaron (se borran al guardar)
   let saved=false;
@@ -594,6 +594,10 @@ function openEditor(id){
       <div class="group"><h3>Fotos y 3D</h3>
         <p class="hint">Foto del frasco solo, de frente y con fondo liso (ideal: PNG sin fondo). Con la foto la tienda arma el frasco 3D que gira. La de atrás es opcional y mejora el giro.</p>
         <div class="photos">${photoBox('foto','Frente')}${photoBox('foto_atras','Atrás (opcional)')}</div>
+        <details class="aj3d"${p.foto_izq||p.foto_der?' open':''}><summary>Fotos de los costados <span class="hint">(opcional; mejoran mucho el giro)</span></summary>
+          <div class="aj3d-body"><p class="hint">Girá el frasco 90° y sacá cada costado de frente, con el mismo encuadre que la de adelante. Con estas fotos el 3D usa los costados reales y mide solo el grosor del frasco.</p>
+          <div class="photos">${photoBox('foto_izq','Costado izquierdo')}${photoBox('foto_der','Costado derecho')}</div></div>
+        </details>
         <div class="field">Forma del frasco
           <div class="seg">${FORMAS.map(([k,l])=>`<label><input type="radio" name="forma" value="${k}"${p.forma===k?' checked':''}><span>${l}</span></label>`).join('')}</div>
         </div>
@@ -648,12 +652,13 @@ function openEditor(id){
     if(old){ uploaded.has(old) ? (removeFiles([old]), uploaded.delete(old)) : replaced.add(old); }
     p[key]=url; if(url) uploaded.add(url);
   };
-  const redrawPhoto=key=>{ const box=$(`[data-photo="${key}"]`,f); box.outerHTML=photoBox(key, key==='foto'?'Frente':'Atrás (opcional)'); };
+  const ETIQ_FOTO={foto:'Frente', foto_atras:'Atrás (opcional)', foto_izq:'Costado izquierdo', foto_der:'Costado derecho'};
+  const redrawPhoto=key=>{ const box=$(`[data-photo="${key}"]`,f); box.outerHTML=photoBox(key, ETIQ_FOTO[key]); };
   f.addEventListener('change',async e=>{
     const ph=e.target.closest('[data-photo]');
     if(ph && e.target.type==='file' && e.target.files[0]){
       const key=ph.dataset.photo, box=$('.photo-box',ph); box.classList.add('busy');
-      try{ const blob=await prepareImage(e.target.files[0]); const url=await upload(blob, `${slug(f.nombre.value)||'perfume'}-${key==='foto'?'frente':'atras'}`, blob.type); setFile(key,url); redrawPhoto(key); }
+      try{ const blob=await prepareImage(e.target.files[0]); const url=await upload(blob, `${slug(f.nombre.value)||'perfume'}-${({foto:'frente',foto_atras:'atras',foto_izq:'izq',foto_der:'der'})[key]}`, blob.type); setFile(key,url); redrawPhoto(key); }
       catch(err){ box.classList.remove('busy'); fail(err,'No se pudo subir la foto'); }
       return;
     }
@@ -696,7 +701,7 @@ function openEditor(id){
       marca, nombre, ml:ml||null, precio, precio_anterior:precioAnt, moneda:f.moneda.value==='USD'?'USD':'ARS',
       genero:f.genero.value||null, familia:f.familia.value||null,
       notas:(n.salida.length||n.corazon.length||n.fondo.length||n.acordes.length)?n:null,
-      foto:p.foto||'', foto_atras:p.foto_atras||'', modelo:p.modelo||'',
+      foto:p.foto||'', foto_atras:p.foto_atras||'', foto_izq:p.foto_izq||'', foto_der:p.foto_der||'', modelo:p.modelo||'',
       forma:f.forma.value, profundidad:f.profAuto.checked?null:+f.profundidad.value,
       agotado:!f.stock.checked, visible:f.visible.checked, nuevo:f.nuevo.checked,
       orden:parseInt(f.orden.value,10)||0,
@@ -723,7 +728,7 @@ function openEditor(id){
     for(const s of (slides||[])) await sb.from('banner').update({perfumes:s.perfumes.filter(x=>x!==p.id)}).eq('id',s.id);
     const { error } = await sb.from('productos').delete().eq('id',p.id);
     if(error) return fail(error,'No se pudo eliminar');
-    saved=true; removeFiles([orig.foto,orig.foto_atras,orig.modelo,...uploaded]);
+    saved=true; removeFiles([orig.foto,orig.foto_atras,orig.foto_izq,orig.foto_der,orig.modelo,...uploaded].filter(Boolean));
     state.productos=state.productos.filter(x=>x.id!==p.id); state.banner=null;
     drawProdList(); toast(`Eliminaste ${p.nombre}`);
   };

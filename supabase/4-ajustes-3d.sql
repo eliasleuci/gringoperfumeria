@@ -27,7 +27,7 @@ alter table public.productos add constraint productos_simetria_valida check (sim
 alter table public.productos drop constraint if exists productos_color_costado_hex;
 alter table public.productos add constraint productos_color_costado_hex check (color_costado is null or color_costado ~ '^#[0-9a-fA-F]{6}$');
 alter table public.productos drop constraint if exists productos_textura_costado_valida;
-alter table public.productos add constraint productos_textura_costado_valida check (textura_costado is null or textura_costado in ('color','foto'));
+alter table public.productos add constraint productos_textura_costado_valida check (textura_costado is null or textura_costado in ('color','foto','lado'));
 alter table public.productos drop constraint if exists productos_foto_estado_valido;
 alter table public.productos add constraint productos_foto_estado_valido check (foto_estado is null or foto_estado in ('ok','ajustada','reemplazar'));
 alter table public.productos drop constraint if exists productos_foto_nota_largo;

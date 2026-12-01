@@ -291,7 +291,7 @@ function textoAjustes(a) {
   if (a.esquina != null) out.push(`esquina:${a.esquina}`);
   for (const k of ['recorteIzq', 'recorteDer', 'recorteArriba', 'recorteAbajo']) if (a[k]) out.push(`${k}:${a[k]}`);
   if (a.simetria && a.simetria !== 'no') out.push(`simetria:${q(a.simetria)}`);
-  if (a.texturaCostado === 'color') out.push(`texturaCostado:'color'`);
+  if (a.texturaCostado === 'color' || a.texturaCostado === 'lado') out.push(`texturaCostado:${q(a.texturaCostado)}`);
   if (a.colorCostado) out.push(`colorCostado:${q(a.colorCostado)}`);
   if (a.fotoEstado) out.push(`fotoEstado:${q(a.fotoEstado)}`);
   if (a.fotoNota) out.push(`fotoNota:${q(a.fotoNota)}`);

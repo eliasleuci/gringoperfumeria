@@ -51,7 +51,7 @@ Tienda online de **Gringo Perfumería** (www.gringoperfumeria.com), que vende **
 
 | Tabla | Contenido | Quién lee / escribe (RLS) |
 |---|---|---|
-| `productos` | Columnas en snake_case: `precio_anterior`, `foto_atras`, más `agotado`, `visible`, `orden`. `datos.js` las pasa a camelCase (`precioAnterior`, `fotoAtras`). | Público lee solo `visible`; admin todo. |
+| `productos` | Columnas en snake_case: `precio_anterior`, `foto_atras`, `foto_izq`, `foto_der`, más `agotado`, `visible`, `orden`. `datos.js` las pasa a camelCase (`precioAnterior`, `fotoAtras`). | Público lee solo `visible`; admin todo. |
 | `banner` | `titulo`, `texto`, `boton`, `filtro` (jsonb, mismo formato que `HERO.filtro`), `perfumes` (text[]), `orden`, `activo`. | Público lee `activo`; admin todo. |
 | `tienda` | Una sola fila (`id=1`) con `datos` jsonb = mismo objeto que `window.TIENDA`. | Público lee; admin escribe. |
 | `pedidos` | Código `GP-XXXXXX`, datos del cliente, `items` (jsonb), totales, `estado`, `notas_admin`. | Público **solo inserta** (con `estado='nuevo'`); admin lee, edita y borra. |
@@ -76,7 +76,7 @@ Tienda online de **Gringo Perfumería** (www.gringoperfumeria.com), que vende **
   genero:'Unisex',            // 'Femenino' | 'Masculino' | 'Unisex' | null
   foto:'',                    // 'fotos/lattafa-khamrah.png'
   // opcionales:
-  fotoAtras:'', forma:'cuadrado' /* | 'redondo' | 'plano' */, profundidad:null /* 0.2–1 */,
+  fotoAtras:'', fotoIzq:'', fotoDer:'' /* costados reales, opcionales */, forma:'cuadrado' /* | 'redondo' | 'plano' */, profundidad:null /* 0.2–1 */,
   // ajustes del 3D (ver "Ajustes por producto"): esquina, recorteIzq, recorteDer, recorteArriba, recorteAbajo,
   // simetria, texturaCostado, colorCostado, fotoEstado, fotoNota
   modelo:'' /* 'modelos/x.glb' */, precioAnterior:0, nuevo:false,
@@ -106,7 +106,8 @@ Pasos (en `silueta.js`):
 3. `solidify()`: textura **opaca**. Los transparentes y los 3 px que los rodean no se usan como color (traen mezclado el fondo blanco de la foto); los huecos de adentro se rellenan con el color de alrededor y se suavizan en todas las direcciones; por fuera del contorno se extiende el color del borde. Sin `alphaTest`: la forma la da la geometría, así que el frasco no puede verse hueco al girar.
 4. `silhouette()` (~80–220 filas, centro y medio ancho, mediana) → `ajustarFilas()` con los **ajustes del producto** (ver tabla).
 5. `geometriaFoto()`: sólido en 4 caras + tapas. Sección **superelipse** según `FORMAS` (`n=2` redondo, `n=5` rectángulo redondeado; profundidad = ancho × `d`). El frente lleva la foto **proyectada** (la coordenada de la textura sigue la posición), hasta el ángulo `esquina`: mirado de frente, el frasco es exactamente la foto, sin deformar; atrás, `fotoAtras` o la de frente espejada alrededor del centro de cada fila.
-6. `pixelesCostado()`: textura de los costados. Por defecto (`'foto'`) continúa la foto donde termina el frente (misma columna, sin corte), sigue hasta el borde y vuelve en espejo por una franja real (`FRANJA`), así conserva el detalle vertical (costuras, bandas, vidrio tallado) sin estirar la última columna. Con `'color'` es un tono liso por costado; con `colorCostado` un color fijo.
+6. `pixelesCostado()`: textura de los costados. Por defecto (`'foto'`) continúa la foto donde termina el frente (misma columna, sin corte), sigue hasta el borde y vuelve en espejo por una franja real (`FRANJA`), así conserva el detalle vertical (costuras, bandas, vidrio tallado) sin estirar la última columna. Con `'lado'` (fotos de 3/4) la franja marcada con `recorteIzq`/`recorteDer` NO se corta del frente: se usa como textura real de los dos costados (ej. el vidrio lateral del Amber Oud Gold). Con `'color'` es un tono liso por costado; con `colorCostado` un color fijo.
+6b. **Fotos de los costados** (`fotoIzq`/`fotoDer`, columnas `foto_izq`/`foto_der` de `10-fotos-costados.sql`): si hay al menos una, cada costado usa su foto real (`pixelesLado()`, cada fila se estira de borde a borde) en vez de `pixelesCostado()`, y si `profundidad` está vacía se mide sola comparando anchos (`profundidadDesdeLado()`). Si hay una sola, sirve para los dos lados. Este camino no usa el worker. Cómo sacarlas: frasco en el centro, cámara a la altura del medio, a la misma distancia que la de frente, girando el frasco 90° (el izquierdo es el que se ve con el frente del frasco hacia la derecha de la foto, el derecho al revés), fondo liso y sin recortar la tapa ni la base. Primer caso: Amber Oud Gold Edition.
 7. Material `MeshPhysicalMaterial` con la foto como `map` y `emissiveMap` (0.74) + `clearcoat`. Todo se escala a 2 unidades de alto con sombra suave (`finalize()`).
 
 Prioridad por producto: `modelo` (.glb) → `foto` → frasco genérico. Si la foto falla, la tarjeta queda con la imagen estática y aparece un `console.warn` `[Gringo 3D]`.

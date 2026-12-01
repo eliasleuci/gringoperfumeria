@@ -60,7 +60,7 @@ const PRODUCTS = (window.CATALOGO||[]).map(r=>({
   gender:r.genero||null, family:r.familia||null,
   notes:r.notas ? [r.notas.salida||[], r.notas.corazon||[], r.notas.fondo||[]] : null,
   accords:(r.notas && r.notas.acordes) ? r.notas.acordes : (r.acordes || null),
-  foto:r.foto||'', fotoAtras:r.fotoAtras||'', forma:r.forma||'cuadrado', profundidad:r.profundidad||null, modelo:r.modelo||'',
+  foto:r.foto||'', fotoAtras:r.fotoAtras||'', fotoIzq:r.fotoIzq||'', fotoDer:r.fotoDer||'', forma:r.forma||'cuadrado', profundidad:r.profundidad||null, modelo:r.modelo||'',
   // ajustes del 3D desde la foto (ver AGENTS.md); vacíos = valores por defecto
   esquina:num(r.esquina), recorteIzq:num(r.recorteIzq)||0, recorteDer:num(r.recorteDer)||0,
   recorteArriba:num(r.recorteArriba)||0, recorteAbajo:num(r.recorteAbajo)||0,

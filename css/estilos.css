@@ -176,7 +176,7 @@ input,select,textarea{font:inherit;color:inherit}
 .card:hover{border-color:#D3CBC1}
 .well{position:relative;aspect-ratio:1/1;border-radius:10px;background:var(--well);overflow:hidden;cursor:grab;outline-offset:3px}
 .well:active{cursor:grabbing}
-.well canvas{position:absolute;inset:0;width:100%;height:100%;display:none;touch-action:pan-y;opacity:0;pointer-events:none;transition:opacity .5s ease}
+.well canvas{position:absolute;inset:0;width:100%;height:100%;display:none;touch-action:pan-y;opacity:0;pointer-events:none}
 .has-3d .well canvas{display:block}
 .well.ready canvas{opacity:1;pointer-events:auto}
 .well .fallback{position:absolute;inset:12% 22% 14%;display:block}
@@ -185,7 +185,10 @@ input,select,textarea{font:inherit;color:inherit}
 .well .fallback.is-photo img{object-position:center bottom}
 /* la imagen ocupa la caja y se achica para entrar entera (antes con display:grid crecía y se cortaba) */
 .well .fallback svg,.well .fallback img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.well .fallback{transition:opacity .5s ease}
+/* el 3D (opaco) aparece de una debajo de la foto y la foto se desvanece encima: sin el bajón de un fundido cruzado */
+.well .fallback{transition:opacity .45s ease}
+/* si el 3D quedó listo fuera de la pantalla, el cambio es instantáneo (no se ve) */
+.well.sin-fundido .fallback{transition:none}
 .well.ready .fallback{opacity:0;pointer-events:none}
 /* foto ubicada exactamente donde va a aparecer el frente del frasco 3D (la calcula botellas3d.js) */
 .well .fallback.alineada{inset:0;display:block}

@@ -79,7 +79,7 @@ alter table public.productos add constraint productos_simetria_valida check (sim
 alter table public.productos drop constraint if exists productos_color_costado_hex;
 alter table public.productos add constraint productos_color_costado_hex check (color_costado is null or color_costado ~ '^#[0-9a-fA-F]{6}$');
 alter table public.productos drop constraint if exists productos_textura_costado_valida;
-alter table public.productos add constraint productos_textura_costado_valida check (textura_costado is null or textura_costado in ('color','foto'));
+alter table public.productos add constraint productos_textura_costado_valida check (textura_costado is null or textura_costado in ('color','foto','lado'));
 alter table public.productos drop constraint if exists productos_foto_estado_valido;
 alter table public.productos add constraint productos_foto_estado_valido check (foto_estado is null or foto_estado in ('ok','ajustada','reemplazar'));
 alter table public.productos drop constraint if exists productos_foto_nota_largo;
@@ -89,6 +89,10 @@ alter table public.productos add constraint productos_foto_nota_largo check (cha
 alter table public.productos add column if not exists moneda text not null default 'ARS';
 alter table public.productos drop constraint if exists productos_moneda_valida;
 alter table public.productos add constraint productos_moneda_valida check (moneda in ('ARS','USD'));
+
+-- Fotos reales de los costados (mismo contenido que 10-fotos-costados.sql)
+alter table public.productos add column if not exists foto_izq text not null default '';
+alter table public.productos add column if not exists foto_der text not null default '';
 
 -- Ajuste de precios en bloque (por inflación, por ejemplo). Redondea al múltiplo indicado.
 create or replace function public.ajustar_precios(ids text[], porcentaje numeric, redondeo int default 100)

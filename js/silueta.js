@@ -157,7 +157,9 @@ export function silhouette(im,R){
    así que no se deforma; simplemente deja de verse lo recortado.
    opts (todos opcionales; con los valores por defecto no cambia nada):
    - recorteIzq / recorteDer  0–0.4   fracción del ancho total de la silueta que se
-                                      descarta desde ese borde (asas, cintas, medallones)
+                                      descarta desde ese borde (asas, cintas, medallones).
+                                      Con texturaCostado 'lado' no se descarta: marca la cara
+                                      lateral de una foto de 3/4 que se usa como costado.
    - recorteArriba / recorteAbajo 0–0.15 fracción del alto del frasco cuyas filas toman
                                       el ancho de la primera fila sana (puntas por bisel)
    - simetria 'no' | 'auto' | 'izquierda' | 'derecha'  usa una mitad espejada sobre el eje
@@ -185,7 +187,9 @@ export function ajustarFilas(rowsIn, im, opts = {}) {
     const ancho = Rr - L, xL = L + izq * ancho, xR = Rr - der * ancho;
     if (izq) info.corteIzqX = xL;
     if (der) info.corteDerX = xR;
-    for (const i of valid) {
+    // texturaCostado 'lado': la franja marcada NO se saca del volumen (el frente queda igual a la foto);
+    // solo se usa como textura real de los dos costados (ver pixelesCostado)
+    if (opts.texturaCostado !== 'lado') for (const i of valid) {
       const l = Math.max(rows[i].cx - rows[i].hw, xL), r = Math.min(rows[i].cx + rows[i].hw, xR);
       if (r - l < 1) { rows[i].hw = 0; continue; }
       rows[i].cx = (l + r) / 2; rows[i].hw = (r - l) / 2;
@@ -283,7 +287,9 @@ export function geometriaFoto(rows, w, h, forma, depthOverride, esquina) {
         idx[q++] = c; idx[q++] = d; idx[q++] = b; idx[q++] = c; idx[q++] = b; idx[q++] = a;
       }
     }
-    return { pos, uv, idx, nor: normales(pos, idx) };
+    // un grupo por tira (los costados usan uno para el derecho y otro para el izquierdo)
+    const grupos = []; let ini = 0; for (const d of defs) { const c = R * d.S * 6; grupos.push({ start: ini, count: c }); ini += c; }
+    return { pos, uv, idx, nor: normales(pos, idx), grupos };
   };
   // la foto se PROYECTA (u según la posición): mirado de frente, el frasco es exactamente la foto
   const front = tiras([{ t0: -A, t1: A, S: 36, u: (row, sx) => (row.cx + row.hw * sx) / w }]);
@@ -401,10 +407,45 @@ export function pixelesCostado(im, rows, aj = {}, info = null) {
 
 /* Todo junto para un producto, a partir de la foto ya procesada (prepareImage o el worker):
    filas con ajustes + geometría + píxeles de los costados. */
-export function armarDatosFoto(im, aj = {}) {
+export function armarDatosFoto(im, aj = {}, lados = null) {
   const R = Math.min(220, Math.max(80, Math.round(im.h / 5)));
   const { rows, info } = ajustarFilas(silhouette(im, R), im, aj);
-  return { rows, info, geo: geometriaFoto(rows, im.w, im.h, aj.forma, aj.profundidad, aj.esquina), costado: pixelesCostado(im, rows, aj, info) };
+  // con fotos reales de los costados: grosor medido de las fotos (si no se fijó a mano) y textura real
+  let prof = aj.profundidad;
+  const lado = lados && (lados.izq || lados.der);
+  if (lado && prof == null) prof = profundidadDesdeLado(im, lado);
+  const datos = { rows, info, geo: geometriaFoto(rows, im.w, im.h, aj.forma, prof, aj.esquina), costado: pixelesCostado(im, rows, aj, info), profundidad: prof };
+  if (lado) { datos.costadoDer = pixelesLado(lados.der || lados.izq); datos.costadoIzq = pixelesLado(lados.izq || lados.der); }
+  return datos;
+}
+
+/* Fotos reales de los costados (fotoIzq / fotoDer), ya sin fondo y recortadas al frasco (mainRuns +
+   solidify). Se sacan con el frasco girado 90°: en la del costado derecho el frente queda a la izquierda
+   de la foto y en la del izquierdo, a la derecha. Así, en las dos, x=0 es el borde que la geometría
+   recorre primero (s=0): el frente en el costado derecho y la parte de atrás en el izquierdo. */
+export function pixelesLado(lado) {
+  const { data, w, h, runs } = lado, SW = 128, out = new Uint8ClampedArray(SW * h * 4);
+  let ultimo = null;
+  for (let y = 0; y < h; y++) {
+    const run = runs[y] || ultimo; if (runs[y]) ultimo = runs[y];
+    const l = run ? run[0] : 0, r = run ? run[1] : w - 1;
+    for (let q = 0; q < SW; q++) {
+      const x = l + (q / (SW - 1)) * (r - l), x0 = Math.min(w - 2, Math.max(0, x | 0)), f = Math.min(1, Math.max(0, x - x0));
+      const a = (y * w + x0) * 4, b = a + 4, o = (y * SW + q) * 4;
+      for (let c = 0; c < 3; c++) out[o + c] = data[a + c] * (1 - f) + data[b + c] * f;
+      out[o + 3] = 255;
+    }
+  }
+  return { w: SW, h, data: out };
+}
+// Grosor del frasco = ancho del costado / ancho del frente, medido en el cuerpo (30 %–90 % del alto)
+export function profundidadDesdeLado(frente, lado) {
+  const anchoEn = (im, t) => { const y = Math.min(im.h - 1, Math.round(t * (im.h - 1))), r = im.runs[y]; return r ? r[1] - r[0] + 1 : 0; };
+  const k = [];
+  for (let t = .3; t <= .9; t += .02) { const a = anchoEn(frente, t), b = anchoEn(lado, t) * (frente.h / lado.h); if (a > 0 && b > 0) k.push(b / a); }
+  if (!k.length) return null;
+  k.sort((x, y) => x - y);
+  return Math.min(1, Math.max(.2, Math.round(k[k.length >> 1] * 100) / 100));
 }
 
 /* Foto con fondo liso → frasco con fondo transparente, recortado a su tamaño (con un margen chico).

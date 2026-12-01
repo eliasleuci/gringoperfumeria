@@ -129,6 +129,7 @@ function bufferGeometry(g){
   b.setAttribute('normal',new THREE.BufferAttribute(g.nor,3));
   b.setAttribute('uv',new THREE.BufferAttribute(g.uv,2));
   b.setIndex(new THREE.BufferAttribute(g.idx,1));
+  if(g.grupos) g.grupos.forEach((gr,i)=>b.addGroup(gr.start,gr.count,i));   // costados: 0 = derecho, 1 = izquierdo
   return b;
 }
 const geometriasThree=g=>({front:bufferGeometry(g.front), back:bufferGeometry(g.back), sides:bufferGeometry(g.sides), caps:bufferGeometry(g.caps)});
@@ -162,23 +163,29 @@ export function photoMaterial(tex){
    Devuelve también la imagen procesada y las filas (las usa el calibrador para dibujar). */
 export async function armarFoto(p,aj=ajustesDe(p)){
   let im=null, datos=null;
-  const w=enWorker(p.foto, aj);
+  // con fotos reales de los costados, el armado se hace acá (necesita las tres fotos juntas)
+  const conLados=!!(p.fotoIzq||p.fotoDer);
+  const w=conLados?null:enWorker(p.foto, aj);
   if(w){ try{ ({im,datos}=await w); }catch(e){ if(noEsElWorker(e)) throw e; } }
-  if(!im) im=await prepareImage(p.foto);
+  if(!im) im=conLados?await fotoProcesada(p.foto):await prepareImage(p.foto);
+  const ladoDe=src=>src?fotoProcesada(src).catch(e=>{ console.warn(`[Gringo 3D] ${p.name||p.nombre}: no pude usar la foto del costado (${src}).`, e.message); return null; }):null;
+  const lados=conLados?{izq:await ladoDe(p.fotoIzq), der:await ladoDe(p.fotoDer)}:null;
   const back=p.fotoAtras ? await fotoProcesada(p.fotoAtras).catch(e=>{ console.warn(`[Gringo 3D] ${p.name||p.nombre}: no pude usar la foto de atrás (${p.fotoAtras}).`, e.message); return null; }) : null;
   const t0=performance.now();   // lo que corre en el hilo principal
-  if(!datos) datos=armarDatosFoto(im,aj);
+  if(!datos) datos=armarDatosFoto(im,aj,lados&&(lados.izq||lados.der)?lados:null);
   const geo=geometriasThree(datos.geo);
   const fm=photoMaterial(photoTexture(im));
   const bm=back?photoMaterial(photoTexture(back)):fm;
-  const c=datos.costado, sm=photoMaterial(texturaDatos(c.data,c.w,c.h,{mip:!c.liso}));
+  const c=datos.costado, matDe=x=>photoMaterial(texturaDatos(x.data,x.w,x.h,{mip:!x.liso}));
+  // costados: textura armada desde el frente, o las fotos reales [derecho, izquierdo] (un material por grupo)
+  const sm=datos.costadoDer?[matDe(datos.costadoDer),matDe(datos.costadoIzq)]:matDe(c);
   if(DEBUG3D) (window.__hilo3d ||= []).push({src:p.foto, ms:Math.round((performance.now()-t0)*10)/10, worker:!!im.worker});
   return {kind:'photo', geo, fm, bm, sm, im, rows:datos.rows, info:datos.info, aj};
 }
 
 const photoCache = new Map();
 function photoAsset(p){
-  const aj=ajustesDe(p), key=p.id+'|'+JSON.stringify(aj);
+  const aj=ajustesDe(p), key=p.id+'|'+JSON.stringify(aj)+'|'+(p.fotoIzq||'')+'|'+(p.fotoDer||'');
   if(!photoCache.has(key)) photoCache.set(key, armarFoto(p,aj).catch(e=>{ console.warn(`[Gringo 3D] ${p.name}: no pude armar el 3D desde la foto (${p.foto}). ${e.message}`); return null; }));
   return photoCache.get(key);
 }
@@ -386,8 +393,11 @@ async function init(){
   grid.camera.position.set(0,1.22,6.15); grid.camera.lookAt(0,.93,0);
   const gridBottle=id=>{ if(!grid.bottles.has(id)) grid.bottles.set(id,makeBottle(G.byId[id])); return grid.bottles.get(id); };
   const viewOf=new WeakMap();
-  // 900 px de margen: los frascos se empiezan a armar antes de llegar a la pantalla al bajar
-  const io=new IntersectionObserver(es=>es.forEach(e=>{ const v=viewOf.get(e.target); if(v) v.visible=e.isIntersecting; }),{rootMargin:'900px 0px'});
+  // Dos distancias: los frascos se ARMAN con mucha anticipación (procesar una foto en un celular tarda
+  // 100–400 ms y van en fila), y se DIBUJAN solo cerca de la pantalla. Así al bajar ya están listos
+  // y el cambio de foto a 3D pasa antes de que la tarjeta se vea.
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ const v=viewOf.get(e.target); if(v) v.visible=e.isIntersecting; }),{rootMargin:'600px 0px'});
+  const ioArmar=new IntersectionObserver(es=>es.forEach(e=>{ const v=viewOf.get(e.target); if(v && e.isIntersecting && !v.bottle){ v.bottle=gridBottle(v.id); onReady(v.bottle,()=>{ v.dirty=true; }); } }),{rootMargin:'2400px 0px'});
 
   /* La foto estática de la tarjeta se ubica exactamente donde va a quedar el frente del frasco 3D
      (misma cámara de la grilla, frasco de 2 unidades de alto, ángulo 0). Así, cuando el 3D está listo,
@@ -438,18 +448,34 @@ async function init(){
     el.addEventListener('pointerup',end); el.addEventListener('pointercancel',end);
   }
   function refresh(){
-    grid.views=grid.views.filter(v=>{ if(v.well.isConnected) return true; io.unobserve(v.well); return false; });
+    grid.views=grid.views.filter(v=>{ if(v.well.isConnected) return true; io.unobserve(v.well); ioArmar.unobserve(v.well); return false; });
     document.querySelectorAll('.well[data-id]').forEach(well=>{
       if(viewOf.has(well)) return;
       const canvas=well.querySelector('canvas.bottle-canvas'); if(!canvas) return;
       const id=well.dataset.id;
       // arranca de frente y quieto (coincide con la foto) y empieza a girar suave al aparecer
       const v={well,canvas,ctx:canvas.getContext('2d'),id,bottle:null,angle:0,vel:0,hover:false,drag:null,visible:false,dirty:true};
-      viewOf.set(well,v); grid.views.push(v); io.observe(well); bindDrag(v); alinearFoto(v);
+      viewOf.set(well,v); grid.views.push(v); io.observe(well); ioArmar.observe(well); bindDrag(v); alinearFoto(v);
     });
   }
   function renderGrid(now){
     const dt=Math.min(.1,(now-grid.last)/1000); grid.last=now;
+    // Primer dibujo por adelantado (uno por cuadro): un frasco ya armado pero todavía lejos de la pantalla
+    // se dibuja una vez y queda en 3D. Ese primer dibujo es el que más tarda (sube la textura a la placa
+    // de video, ~0,5 s en un celular); hecho antes, al bajar la tarjeta ya llega en 3D, sin cambio a la vista.
+    const pre=grid.views.find(v=>!v.visible && v.bottle && v.bottle.userData.ready && !v.well.classList.contains('ready'));
+    if(pre){
+      const w=pre.well.getBoundingClientRect().width;
+      if(w>0){
+        const px=Math.max(96,Math.round(w*Math.min(devicePixelRatio||1,1.6)));
+        if(px!==grid.size){ grid.renderer.setSize(px,px,false); grid.size=px; grid.views.forEach(v=>v.dirty=true); }
+        if(pre.canvas.width!==px){ pre.canvas.width=px; pre.canvas.height=px; }
+        grid.stage.add(pre.bottle); pre.bottle.userData.spin.rotation.y=pre.angle;
+        grid.renderer.render(grid.scene,grid.camera); pre.ctx.drawImage(grid.renderer.domElement,0,0);
+        grid.stage.remove(pre.bottle); pre.dirty=false;
+        pre.well.classList.add('sin-fundido','ready');
+      }
+    }
     const vis=grid.views.filter(v=>v.visible); if(!vis.length) return;
     // se crea el frasco recién cuando la tarjeta aparece (las fotos se procesan de a poco)
     vis.forEach(v=>{ if(!v.bottle){ v.bottle=gridBottle(v.id); onReady(v.bottle,()=>{ v.dirty=true; }); } });
@@ -472,7 +498,12 @@ async function init(){
       grid.renderer.render(grid.scene,grid.camera);
       v.ctx.drawImage(grid.renderer.domElement,0,0);
       grid.stage.remove(v.bottle); v.dirty=false;
-      if(!v.well.classList.contains('ready')){ v.well.classList.add('ready'); v.since=now; }
+      if(!v.well.classList.contains('ready')){
+        // fuera de la pantalla: cambio instantáneo y ya girando (nadie lo ve); en pantalla: fundido de frente
+        const r=v.well.getBoundingClientRect(), fuera=r.bottom<0 || r.top>innerHeight;
+        if(fuera) v.well.classList.add('sin-fundido'); else v.since=now;
+        v.well.classList.add('ready');
+      }
     }
     grid.cost=grid.cost*.9+(performance.now()-t0)*.1;
     grid.skip = grid.cost>22?3 : grid.cost>11?2 : (grid.cost<6?1:grid.skip);
